@@ -18,7 +18,7 @@ A interface foi reimplementada com a identidade LosBuenos e os materiais reais d
 - Biblioteca de artes aprovadas no navegador. Download das cópias WebP otimizadas do site, sem exigir Drive.
 - Direção editorial com alinhamentos já existentes e regras do fluxo; sem inventar plano estratégico completo.
 - Resultados com estado vazio explícito: nenhum perfil Instagram está conectado e não há métricas importadas.
-- Tema claro/escuro, menu móvel, diálogos acessíveis e rascunho persistente.
+- Tema escuro fixo, fundo LosBuenos, partículas no desktop com movimento permitido, menu móvel, diálogos acessíveis e rascunho persistente.
 
 ## Dados e limites deste piloto
 
