@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "client": "GAMA Contabilidade",
+  "profile": "gama_contabil",
+  "whatsapp": "5543999590640",
+  "driveFolderId": "1NR1bkf4oUJU62FR6tkDsSI0uKQQZMY9o",
+  "updatedAt": "2026-12-09T14:18:55Z",
+  "weeks": [
+    {
+      "id": "2026-12-semana-2",
+      "label": "Semana 2",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "folderId": "1zHOmnHoaO3g7xi9FqB8Die1qTHjvZE4t",
+      "captionFileId": "1RIHo_wWuXBcsOnWfgbghAOkC_1fT6Acq",
+      "posts": [
+        {
+          "id": "gama-2026-12-7-ibs",
+          "title": "IBS e CBS: boa-fé e multas em 2027",
+          "date": "2026-12-07",
+          "type": "card",
+          "expectedSlides": 1,
+          "caption": "Sua empresa vai emitir notas ou cumprir novas obrigações do IBS e da CBS em 2027? A Receita Federal e o Comitê Gestor do IBS regulamentaram um programa que prevê proteção contra penalidades em certas divergências de interpretação sobre essas obrigações.\r\n\r\nNa prática, essa proteção tem critérios: a dúvida precisa ser relevante e ainda não ter orientação oficial na data da operação, a interpretação deve ter fundamento técnico e a empresa não pode omitir informações. Também é preciso responder às comunicações do Fisco e corrigir inconsistências no prazo.\r\n\r\nO melhor jeito de se preparar é registrar por que a empresa adotou determinado procedimento e guardar a documentação. O programa não é licença pra deixar de declarar ou recolher tributos.",
+          "cta": "Salve este post e fale com a GAMA pra organizar a transição tributária da sua empresa.",
+          "hashtags": "#GamaContabilidade #ReformaTributária #IBS #CBS",
+          "sources": [
+            "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria"
+          ],
+          "slides": [
+            {
+              "id": "17IbqhdLQZYn0x2qs-bKwzuP-eSgaqdeh",
+              "name": "1 - SEG - 07-12.png",
+              "alt": "IBS e CBS: boa-fé e multas em 2027 · arte 1",
+              "src": "./media/2026-12-semana-2/arte-01.webp"
+            }
+          ],
+          "notice": "",
+          "editorialNote": ""
+        },
+        {
+          "id": "gama-2026-12-8-nfse",
+          "title": "NFS-e: seu emissor está pronto?",
+          "date": "2026-12-08",
+          "type": "carousel",
+          "expectedSlides": 4,
+          "caption": "O modelo nacional da NFS-e mudou, mas não existe uma data única que valha pra todo mundo. Para quem presta serviços de engenharia, arquitetura ou construção, o primeiro passo é conferir como o sistema está classificando o serviço e quais campos se aplicam à operação. Se a emissão é integrada, vale testar com o fornecedor antes de depender da primeira nota do mês.",
+          "cta": "Fale com a GAMA pra revisar a emissão das notas de serviço da sua obra.",
+          "hashtags": "#GamaContabilidade #ConstruçãoCivil #NFSe #ReformaTributária",
+          "sources": [
+            "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/nota-fiscal-de-servico-nacional-ganha-novo-modelo-em-dezembro-com-regras-da-reforma-tributaria",
+            "https://www.gov.br/nfse/pt-br/noticias/cgnfs-e-informa-ato-conjunto-rfb-cgibs-no-7-2026-atualiza-o-cronograma-de-obrigatoriedade-de-emissao-da-nfs-e-para-ibs-e-cbs/",
+            "https://www.gov.br/nfse/pt-br/noticias/releases-1-2-e-3-da-nota-tecnica-009-entram-em-producao-em-07-de-dezembro"
+          ],
+          "slides": [
+            {
+              "id": "1ZaaGbW9fJ8EqPfUib2ObvUrvoDf039tC",
+              "name": "2 - TER - 08-12.png",
+              "alt": "NFS-e: seu emissor está pronto? · arte 1",
+              "src": "./media/2026-12-semana-2/arte-02.webp"
+            }
+          ],
+          "notice": "Carrossel previsto com 4 lâminas. Apenas a capa está nesta pasta.",
+          "editorialNote": "O rascunho no Drive ainda menciona 7/12. A implantação foi corrigida para 8/12 nesta conversa; conferir a versão final das lâminas."
+        },
+        {
+          "id": "gama-2026-12-9-esocial",
+          "title": "Escala 5×2: jornada e cadastro no eSocial",
+          "date": "2026-12-09",
+          "type": "carousel",
+          "expectedSlides": 4,
+          "caption": "Construtoras e prestadores de serviço com empregados: comparem a escala praticada no canteiro com o que está registrado no eSocial. A orientação oficial prevê uma exceção ao envio do S-2206 nesta transição quando a jornada já informada é de até 42 horas semanais e o código cadastrado é 2, 7 ou 9. Vale revisar vínculo por vínculo com quem fecha a folha.",
+          "cta": "Fale com a GAMA pra revisar a jornada e os registros da sua equipe.",
+          "hashtags": "#GamaContabilidade #ConstruçãoCivil #eSocial #DepartamentoPessoal",
+          "sources": [
+            "https://www.gov.br/esocial/pt-br/noticias/fim-da-escala-6x1-empregadores-devem-informar-as-mudancas-nas-jornadas-de-trabalho-no-esocial-ate-15-de-janeiro?utm_source=chatgpt.com",
+            "https://www.gov.br/esocial/pt-br/empresas/perguntas-frequentes/perguntas-frequentes-producao-empresas-e-ambiente-de-testes/#5-9"
+          ],
+          "slides": [
+            {
+              "id": "1VdFIurd-n6l7NBWWP8h52rEmrOnj5lKU",
+              "name": "3 - QUA - 08-12 - Calendário dourado para revisar a jornada-1.png",
+              "alt": "Escala 5×2: jornada e cadastro no eSocial · arte 1",
+              "src": "./media/2026-12-semana-2/arte-03.webp"
+            },
+            {
+              "id": "1TZQf8Rh2AXtSevPRmyZpz21tJEZuYSW2",
+              "name": "3 - QUA - 08-12 - Cadastro e descansos semanais-3.png",
+              "alt": "Escala 5×2: jornada e cadastro no eSocial · arte 2",
+              "src": "./media/2026-12-semana-2/arte-04.webp"
+            },
+            {
+              "id": "1eyyfxT8Br9G0DBPB8zdGreR-xDMzQvk8",
+              "name": "3 - QUA - 08-12 - Mudanças de dezembro no eSocial-2.png",
+              "alt": "Escala 5×2: jornada e cadastro no eSocial · arte 3",
+              "src": "./media/2026-12-semana-2/arte-05.webp"
+            }
+          ],
+          "notice": "Falta a capa deste carrossel. As 3 lâminas disponíveis estão na ordem de leitura. A data segue LEGENDAS.txt (09/12).",
+          "editorialNote": ""
+        }
+      ]
+    }
+  ],
+  "reviewUrl": "https://raullosbuenos-prog.github.io/losbuenos-site/clientes/aprovacoes/gama/"
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#121212">
+<title>GAMA · Aprovação de conteúdo | LosBuenos</title>
+<meta name="description" content="Espaço de revisão das publicações da GAMA Contabilidade.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#posts">Pular para publicações</a>
+<header class="topbar"><a class="los-logo" href="../../../" aria-label="LosBuenos, início"><img src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"></a><span class="top-divider"></span><span>Espaço de aprovação</span><span class="drive-top">GAMA Contabilidade</span></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">LOSBUENOS + GAMA CONTABILIDADE</p><h1>Boa comunicação.<br><em>Seu olhar faz parte.</em></h1><p class="intro-copy">Gabriel, confira as artes e legendas, marque sua decisão e deixe os ajustes por aqui.</p></div><div class="client-seal"><span class="client-monogram" aria-hidden="true">G</span><div><strong>GAMA</strong><span>CONTABILIDADE</span></div></div></section>
+<div class="workspace">
+<aside class="sidebar" aria-label="Calendário de aprovação">
+<div class="panel calendar-panel"><p class="eyebrow">CALENDÁRIO EDITORIAL</p><label for="month">Mês de referência</label><select id="month"></select><label for="week">Semana</label><select id="week"></select><div class="week-caption" id="weekRange"></div><div class="calendar-grid" id="calendar"></div><div class="calendar-key"><span></span> Dia com publicação</div></div>
+<div class="panel progress-panel"><div class="progress-top"><h2>Sua revisão</h2><span id="progressCount">0 / 0</span></div><progress id="progress" value="0" max="1" aria-label="Publicações revisadas"></progress><div class="status-counts" id="statusCounts"></div><p class="storage-note" id="storageNote">Rascunho salvo neste navegador. Para compartilhar as decisões com Raul, envie o resumo pelo WhatsApp.</p></div>
+<p class="source-link">Artes e legendas reunidas para sua revisão.</p>
+</aside>
+<section class="review-area" aria-labelledby="postsTitle"><div class="review-heading"><div><p class="eyebrow" id="weekLabel">SEMANA</p><h2 id="postsTitle">Conteúdo para revisar</h2></div><span class="post-total" id="postTotal"></span></div><div class="view-controls"><div class="filters" role="group" aria-label="Filtrar publicações"><button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="pending" aria-pressed="false">Pendentes</button><button type="button" data-filter="changes" aria-pressed="false">Com ajustes</button></div><button type="button" class="quiet" id="reload">Atualizar materiais</button></div>
+<div id="loadError" class="error-box" hidden></div><div id="posts" class="posts" aria-live="polite"><p class="loading">Carregando publicações…</p></div></section>
+</div>
+</main>
+<footer class="submit-bar"><div class="submit-inner"><div><strong id="bottomProgress">Vamos revisar?</strong><span id="bottomHint">As escolhas ficam salvas enquanto você navega.</span></div><button id="reviewSummary" type="button" class="primary" disabled>Revisar e enviar semana <span aria-hidden="true">✓</span></button></div></footer>
+<dialog id="summaryDialog" aria-labelledby="summaryTitle"><div class="dialog-header"><div><p class="eyebrow">FECHAMENTO DA SEMANA</p><h2 id="summaryTitle">Tudo certo por aqui?</h2></div><button class="icon-button" type="button" data-close aria-label="Fechar resumo">✕</button></div><p>Confira suas decisões antes de compartilhar com Raul.</p><div id="summaryList"></div><p class="dialog-note">O WhatsApp abrirá com o texto preenchido. Você ainda precisa tocar em enviar por lá.</p><div class="dialog-actions"><button type="button" id="copySummary" class="secondary">Copiar resumo</button><a id="whatsappSend" class="primary" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a></div><p id="preparedNote" class="small-note"></p></dialog>
+<dialog id="mediaDialog" aria-label="Visualização ampliada da arte"><button class="icon-button lightbox-close" type="button" data-close aria-label="Fechar imagem">✕</button><div id="mediaContent"></div><a id="mediaDrive" target="_blank" rel="noopener noreferrer">Abrir imagem</a></dialog>
+<div role="status" aria-live="polite" id="toast" class="toast" hidden></div>
+<script type="module" src="./app.js"></script>
+</body></html>
