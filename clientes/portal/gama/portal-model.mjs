@@ -1,0 +1,4 @@
+export function monthPosts(data,month){return data.weeks.flatMap(w=>w.posts).filter(p=>p.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date));}
+export function monthCells(month){const first=new Date(month+'-01T12:00:00Z');const offset=(first.getUTCDay()+6)%7;first.setUTCDate(1-offset);return Array.from({length:42},(_,i)=>{const d=new Date(first);d.setUTCDate(d.getUTCDate()+i);return {iso:d.toISOString().slice(0,10),day:d.getUTCDate(),outside:d.toISOString().slice(0,7)!==month};});}
+export function visibleFeed(posts,stored){const ids=new Set(posts.map(p=>p.id)),valid=Array.isArray(stored)?[...new Set(stored)].filter(id=>ids.has(id)):[];const rest=[...posts].reverse().filter(p=>!valid.includes(p.id)).map(p=>p.id);return [...valid,...rest].map(id=>posts.find(p=>p.id===id));}
+export function moveItem(order,id,delta){const next=[...order],i=next.indexOf(id),j=i+delta;if(i<0||j<0||j>=next.length)return next;[next[i],next[j]]=[next[j],next[i]];return next;}
