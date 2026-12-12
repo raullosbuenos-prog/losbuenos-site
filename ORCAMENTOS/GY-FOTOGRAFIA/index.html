@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Proposta LosBuenos para direção, captação e edição de Reels para a Gy Fotografia.">
+<title>Gy Fotografia × LosBuenos | Proposta de Reels</title>
+<style>
+@font-face{font-family:National;src:url('../../assets/fonts/TheNational-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:Geomanist;src:url('../../assets/fonts/Geomanist-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#080808;--panel:#121212;--white:#f4f4f4;--muted:#bfbfbf;--line:#393939}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:400 16px/1.55 Geomanist,Arial,sans-serif}
+.wrap{width:min(1060px,calc(100% - 48px));margin-inline:auto}
+a{color:inherit;text-underline-offset:.21em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+h1,h2,h3,.amount,.num{font-family:National,Impact,'Arial Narrow',sans-serif;font-weight:700}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-transform:uppercase;line-height:1}
+.label{font-size:.72rem;letter-spacing:.15em;line-height:1.5;text-transform:uppercase}
+.hero{isolation:isolate;position:relative;background:#080808}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 76% 19%,#262626,transparent 48%),radial-gradient(#555 .55px,transparent .8px);background-size:auto,17px 19px;opacity:.65}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:26px 0;border-bottom:1px solid var(--line)}
+.logo{width:106px;height:65px;object-fit:contain;object-position:left center;display:block}
+.hero-inner{padding:clamp(56px,10vw,115px) 0 clamp(50px,7vw,90px)}
+h1{font-size:clamp(3.4rem,10.5vw,9.25rem);letter-spacing:.012em;margin:.16em 0 .23em}
+h1 span{display:block;color:#bdbdbd}
+.hero-deck{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;border-top:1px solid #565656;padding-top:23px;align-items:end}
+.hero-deck p{font-size:clamp(1.06rem,2.5vw,1.42rem);max-width:35ch}
+.hero-deck a{justify-self:end}
+.light{background:#efefef;color:#101010;color-scheme:light}
+.band .wrap{padding-block:17px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.block{padding:clamp(55px,8vw,102px) 0}
+.section-head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:25px;margin-bottom:32px}
+.num{border-top:1px solid currentColor;align-self:start;font-size:1.25rem;padding-top:7px}
+h2{font-size:clamp(2.65rem,7vw,5.3rem);margin-top:.1em}
+.lead{max-width:63ch;color:var(--muted);margin:0 0 26px}
+.light .lead{color:#343434}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card,.step{padding:clamp(20px,4vw,38px);border:1px solid var(--line);background:var(--panel)}
+.card h3,.step h3{font-size:clamp(1.65rem,3.6vw,2.45rem);margin:.5em 0 .34em}
+.card p+p{margin-top:10px}
+.card.featured{background:#f1f1f1;color:#0b0b0b;border-color:#f1f1f1;color-scheme:light}
+.amount{font-size:clamp(2.65rem,6.4vw,4.6rem);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.amount small{font:400 .9rem Geomanist,Arial,sans-serif;letter-spacing:0}
+.card ul{list-style:none;margin:21px 0 0;padding:0}
+.card li{border-top:1px solid var(--line);padding:10px 0}
+.featured li{border-color:#c6c6c6}
+.save{border:1px solid #565656;padding:17px 20px;margin-top:14px;color:#ddd}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #c7c7c7;background:#c7c7c7}
+.step{color:#101010;background:#efefef;border:0}
+.step p:last-child{color:#353535}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;list-style:none;margin:0;padding:0}
+.ideas li{display:grid;grid-template-columns:2rem 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.ideas span{color:#adadad;font-variant-numeric:tabular-nums}
+.note{color:#bfbfbf;font-size:.93rem;margin-top:18px}
+.close{padding:0 0 52px}
+.close-inner{border-top:1px solid var(--line);padding-top:25px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.close p{color:#c9c9c9;margin-top:5px}
+.btn{display:inline-flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:12px 17px;background:#f2f2f2;color:#0a0a0a;border:1px solid #f2f2f2;font-weight:bold;text-decoration:none}
+.btn:hover{background:#080808;color:#fff}
+footer{padding:18px 0;border-top:1px solid var(--line);color:#bbb}
+@media(max-width:720px){.hero-deck,.grid,.steps,.close-inner,.ideas{grid-template-columns:1fr}.hero-deck a{justify-self:start}.close-inner a{justify-self:start}.section-head{grid-template-columns:35px 1fr;gap:14px}.top .label{text-align:right}}
+@media(max-width:360px){.wrap{width:calc(100% - 32px)}.logo{width:89px}.band .label{letter-spacing:.08em}}
+@media print{body,.hero,.light,.card,.step,.card.featured{color:#000;background:#fff}.hero:before{display:none}.block,.hero-inner{padding:20px 0}h1{font-size:48pt}h1 span,.lead,.save,.note,.close p,.ideas span,footer{color:#111}.logo{filter:invert(1)}.card,.step,.ideas li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><img class="logo" src="../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"><span class="label">Proposta comercial<br>Preparada para Giscellayne</span></div>
+    <div class="hero-inner">
+      <p class="label">Gy Fotografia · Newborn Natural</p>
+      <h1>O ENSAIO EM <span>MOVIMENTO.</span></h1>
+      <div class="hero-deck"><p>Quatro Reels por mês para mostrar às famílias como é um ensaio newborn com a Gy, do preparo do estúdio aos pequenos detalhes que passam rápido.</p><a href="#investimento">Ver opções e valores ↓</a></div>
+    </div>
+  </div>
+</header>
+<div class="band light"><div class="wrap"><strong>LOSBUENOS × GY FOTOGRAFIA</strong><span class="label">Direção · Captação · Edição</span></div></div>
+<main>
+  <section class="block" id="investimento" aria-labelledby="titulo-investimento">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">01.</span><div><p class="label">Investimento</p><h2 id="titulo-investimento">Duas formas de produzir</h2></div></div>
+      <div class="grid">
+        <article class="card featured">
+          <p class="label">Recomendado para publicar toda semana</p>
+          <h3>Pacote mensal</h3>
+          <p class="amount">R$ 540 <small>/ mês</small></p>
+          <p>4 Reels por mês a R$ 135 cada, com entrega planejada de um por semana.</p>
+          <ul><li>Direção: pauta, ideia de abertura e orientação de cenas para cada vídeo.</li><li>Captação alinhada à agenda das sessões, com até 1 hora por Reel.</li><li>Edição e entrega dos quatro vídeos em formato vertical, prontos para a Gy publicar.</li></ul>
+        </article>
+        <article class="card">
+          <p class="label">Para um ensaio ou vídeo pontual</p>
+          <h3>Reel avulso</h3>
+          <p class="amount"><small>A partir de</small> R$ 160</p>
+          <p>1 Reel com orientação de cenas, captação e edição.</p>
+          <ul><li>Primeira hora de captação: <strong>R$ 80</strong>.</li><li>Hora adicional de captação: <strong>R$ 30</strong>.</li><li>Edição de 1 Reel: <strong>R$ 80</strong>.</li><li>Exemplos: 1 hora + edição = <strong>R$ 160</strong>. 2 horas + edição = <strong>R$ 190</strong>.</li></ul>
+        </article>
+      </div>
+      <p class="save"><strong>Economia de R$ 100 no mês:</strong> quatro Reels avulsos com uma hora de captação cada custam R$ 640. No pacote, os quatro saem por R$ 540.</p>
+      <p class="note">No pacote, se uma captação precisar passar de uma hora, o adicional de R$ 30 por hora é combinado antes com a Gy. O pacote prevê quatro entregas por mês. Um quinto vídeo, quando desejado, é combinado à parte.</p>
+    </div>
+  </section>
+  <section class="block light" aria-labelledby="titulo-metodo">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">02.</span><div><p class="label">Como funciona</p><h2 id="titulo-metodo">O ensaio dita o ritmo</h2></div></div>
+      <p class="lead">A captação entra na rotina que a Gy já tem. As cenas são pensadas antes e gravadas sem pedir que a família repita momentos só para o vídeo.</p>
+      <div class="steps">
+        <article class="step"><p class="label">01 / Antes do ensaio</p><h3>Direção</h3><p>Escolhemos o assunto, a abertura e as cenas essenciais para cada Reel.</p></article>
+        <article class="step"><p class="label">02 / No estúdio</p><h3>Captação</h3><p>Registramos o que acontece na sessão, respeitando o ritmo do bebê e as pausas da família.</p></article>
+        <article class="step"><p class="label">03 / Depois</p><h3>Edição</h3><p>Selecionamos os melhores momentos, montamos o vídeo e entregamos em formato vertical.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="block" aria-labelledby="titulo-pautas">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">03.</span><div><p class="label">Sugestões para o primeiro mês</p><h2 id="titulo-pautas">O que pode virar Reel</h2></div></div>
+      <ol class="ideas">
+        <li><span aria-hidden="true">01</span>Como a Gy prepara o estúdio antes de a família chegar.</li>
+        <li><span aria-hidden="true">02</span>Como é uma sessão de Newborn Natural, do colo aos detalhes.</li>
+        <li><span aria-hidden="true">03</span>O que a família precisa saber antes do primeiro ensaio.</li>
+        <li><span aria-hidden="true">04</span>Como um detalhe do ensaio se transforma na foto final.</li>
+      </ol>
+      <p class="note">Usamos imagens de bebês e familiares somente com autorização dos responsáveis. Sem autorização, a pauta pode mostrar a Gy, o estúdio ou os preparativos, sem identificar a família.</p>
+    </div>
+  </section>
+  <section class="close" aria-labelledby="proximo">
+    <div class="wrap"><div class="close-inner"><div><strong id="proximo">Próximo passo</strong><p>Escolher a modalidade e alinhar a primeira data de captação.</p></div><a class="btn" href="https://wa.me/5543999590640?text=Oi%2C%20Raul%21%20Vi%20a%20proposta%20de%20Reels%20da%20Gy%20Fotografia%20e%20quero%20conversar%20sobre%20as%20op%C3%A7%C3%B5es.">Conversar com a LosBuenos <span aria-hidden="true">↗</span></a></div></div>
+  </section>
+</main>
+<footer><div class="wrap label">LosBuenos · Londrina, PR · Proposta para Gy Fotografia</div></footer>
+</body>
+</html>
