@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /painel/
+Disallow: /ORCAMENTOS/
+Disallow: /clientes/
+Disallow: /eventos/
+Disallow: /diagnostico-losbuenos/
 
-Sitemap: https://raullosbuenos-prog.github.io/losbuenos-site/sitemap.xml
+Sitemap: https://losbuenos.com.br/sitemap.xml
