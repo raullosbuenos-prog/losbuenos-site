@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="robots" content="noindex,nofollow">
+<title>MetLife Legends | Relatório de Performance Orgânica | LosBuenos</title>
+<meta name="description" content="Relatório de evolução orgânica e próximos passos estratégicos do perfil MetLife Legends.">
+<link rel="icon" href="../../../assets/images/ui/favicon.png">
+<link rel="stylesheet" href="../../../assets/css/global.css">
+<link rel="stylesheet" href="../../../assets/css/components.css">
+<link rel="stylesheet" href="../../../assets/css/responsive.css">
+<style>
+:root{color-scheme:dark}
+body{background-color:#050505}
+.report{--accent:#fafafa;--mute:#a0a0a0;--hair:rgba(255,255,255,.17);color:#f2f2f0;font-family:"Geomanist",Arial,sans-serif}
+.report .shell{width:min(1220px,calc(100% - 64px));margin:auto}
+.report-hero{min-height:84vh;padding:185px 0 90px;border-bottom:1px solid var(--hair);position:relative;overflow:hidden}
+.report-hero::after{content:"";position:absolute;right:-12vw;top:18%;width:43vw;height:43vw;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 6vw rgba(255,255,255,.018),0 0 0 12vw rgba(255,255,255,.013);pointer-events:none}
+.report-hero .eyebrow{font-size:.75rem;color:#bbb}
+.report-hero h1{font-size:clamp(3.25rem,8vw,8.2rem);max-width:1080px;letter-spacing:-.025em;line-height:1.02;margin:34px 0;overflow-wrap:break-word}
+.report-hero h1>span:not(.report-hero-period){color:transparent;-webkit-text-stroke:1.5px #eee}
+.report-hero h1 .report-hero-period{display:block;color:#aaa;font-family:"Geomanist",Arial,sans-serif;font-weight:400;font-size:clamp(.95rem,1.65vw,1.4rem);letter-spacing:.12em;line-height:1.5;margin-top:22px;-webkit-text-stroke:0}
+.report-hero .lead{font-size:clamp(1.1rem,1.9vw,1.65rem);max-width:760px;color:#aaa;line-height:1.45}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:100px;border-top:1px solid var(--hair);padding-top:18px;color:#999;font-size:.8rem}
+.report section.report-section{padding:95px 0;border-bottom:1px solid var(--hair)}
+.report h2{font-family:"The National","Arial Black",sans-serif;font-size:clamp(2.3rem,4.8vw,5.5rem);line-height:.98;letter-spacing:0;max-width:1050px;margin:0 0 26px}
+.report h3{font-size:clamp(1.5rem,2.3vw,2.25rem);line-height:1.08;margin:0 0 18px}
+.report p{font-size:1.08rem;line-height:1.66;color:#aaa;margin:0 0 20px}
+.report strong{color:#f4f4f4}
+.report .section-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#777;margin:0 0 23px}
+.report .section-intro{max-width:830px;margin-bottom:42px;font-size:1.23rem}
+.report .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:50px 0}
+.report .metric{padding:30px 18px 32px 0;border-right:1px solid var(--hair)}
+.report .metric:last-child{border:0;padding-left:20px}.report .metric:not(:first-child){padding-left:20px}
+.report .metric strong{display:block;font-family:"The National","Arial Black",sans-serif;font-size:clamp(1.8rem,3vw,3.5rem);line-height:1.04;white-space:nowrap}
+.report .metric span{display:block;margin-top:14px;font-size:.7rem;color:#999;text-transform:uppercase}
+.report .pair{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.report .panel{border:1px solid var(--hair);border-radius:22px;padding:32px;background:rgba(255,255,255,.025)}
+.report .panel p:last-child{margin-bottom:0}
+.report .label{color:#858585;font-size:.74rem;text-transform:uppercase}
+.report .huge{font-family:"The National","Arial Black",sans-serif;font-size:clamp(3rem,7vw,7rem);line-height:1.05;margin:12px 0 18px}
+.report .large-number{font-family:"The National","Arial Black",sans-serif;font-size:clamp(2.8rem,5vw,5rem);line-height:1.1}
+.report .note{border-left:2px solid #f5f5f5;padding:18px 24px;background:rgba(255,255,255,.045);margin:28px 0;font-size:1rem;color:#c0c0c0}
+.report .note strong{display:block;margin-bottom:5px}
+.report .table-wrap{width:100%;overflow-x:auto;border-top:1px solid var(--hair);margin:30px 0}
+.report table{width:100%;border-collapse:collapse;text-align:left;font-size:.89rem;font-variant-numeric:tabular-nums}
+.report th,.report td{padding:16px 13px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:middle}
+.report thead th{color:#999;font-size:.66rem;text-transform:uppercase;white-space:nowrap}
+.report tbody th{font-weight:500;color:#f6f6f6}.report tbody td{color:#bbb}
+.report .meter-row{display:grid;grid-template-columns:120px minmax(60px,1fr) 95px;gap:18px;align-items:center;margin:17px 0}
+.report .meter-row span{color:#aaa;font-size:.88rem}.report .meter-row b{text-align:right;font-size:.9rem;font-weight:400}.report .meter-track{height:10px;background:#242424;overflow:hidden}.report .meter-track i{display:block;height:100%;background:#eee}
+.report .index-list{counter-reset:steps;list-style:none;padding:0;margin:10px 0}
+.report .index-list li{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:26px 0;border-bottom:1px solid var(--hair)}
+.report .index-list li:before{counter-increment:steps;content:counter(steps,decimal-leading-zero);color:#777;font-size:.85rem}
+.report .index-list h3{margin:0 0 8px;font-size:1.45rem}.report .index-list p{margin:0;font-size:.98rem}
+.report .subnav{display:flex;flex-wrap:wrap;gap:9px;padding:26px 0;border-bottom:1px solid var(--hair)}
+.report .subnav a{border:1px solid var(--hair);border-radius:999px;padding:9px 14px;font-size:.78rem;color:#bbb}.report .subnav a:hover{color:#fff;border-color:#fff}
+.report .bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;margin:70px 0}
+.report .bottom-cta .btn{font-size:.85rem}
+.report .fine{font-size:.82rem;color:#888;line-height:1.6}
+.report-footer{border-top:1px solid var(--hair);padding:35px 0 55px;display:flex;justify-content:space-between;color:#858585;font-size:.8rem}
+.report .positive{color:#f5f5f5}
+.report .growth{font-family:"The National","Arial Black",sans-serif;font-size:clamp(3rem,6vw,6.7rem);line-height:.95}
+.report .split3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.report .metric-grid{grid-template-columns:repeat(2,1fr)}.report .metric:nth-child(2){border-right:0}.report .metric:nth-child(-n+2){border-bottom:1px solid var(--hair)}.report .pair,.report .split3{grid-template-columns:1fr}.report section.report-section{padding:70px 0}.report-hero{padding-top:140px;min-height:72vh}}
+@media(max-width:600px){.report-hero h1{font-size:clamp(2.8rem,11.5vw,4.6rem)}.report .shell{width:calc(100% - 32px)}.report-hero{padding-bottom:55px}.report .metric{padding:24px 8px!important}.report .metric strong{font-size:clamp(1.8rem,6vw,2.8rem);white-space:normal}.report .panel{padding:23px}.report .bottom-cta,.hero-bottom{align-items:flex-start;flex-direction:column}.report .meter-row{grid-template-columns:82px 1fr 64px;gap:8px}}
+</style>
+</head>
+<body data-page="report-metlife-legends">
+<header class="site-header" data-header>
+<a class="brand" href="../../../" aria-label="LosBuenos, início"><img class="brand-logo" src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"></a>
+<button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+<nav class="main-nav" data-menu><a href="../../../projetos/">Projetos</a><a href="../../../servicos/">O que fazemos</a><a href="../../../metodo/">Como trabalhamos</a><a href="../../../sobre/">Sobre</a><a href="../../../ideias/">Ideias</a><a class="nav-cta" href="../../../contato/">Começar um projeto</a></nav>
+</header>
+
+<main class="report">
+<section class="report-hero"><div class="shell">
+<p class="eyebrow">LosBuenos / Conteúdo / MetLife Legends</p>
+<h1>Primeiro ciclo.<br><span>Sinais de tração.</span><br>MetLife Legends<span class="report-hero-period"> · SET / OUT / NOV / DEZ 2026</span></h1>
+<p class="lead">Os primeiros meses mostram uma base orgânica reagindo, conteúdos alcançando novas pessoas e novembro marcando uma aceleração clara. O próximo passo é transformar esse aprendizado em distribuição mais previsível com mídia paga.</p>
+<div class="hero-bottom"><span>14 SET — 13 DEZ 2026</span><span>RELATÓRIO DE EVOLUÇÃO ORGÂNICA</span></div>
+</div></section>
+
+<div class="shell"><nav class="subnav" aria-label="Seções do relatório">
+<a href="#panorama">Panorama</a><a href="#novembro">Novembro</a><a href="#reels">Reels</a><a href="#publico">Público</a><a href="#ritmo">Ritmo</a><a href="#proxima-fase">Próxima fase</a>
+</nav></div>
+
+<section class="report-section" id="panorama"><div class="shell">
+<div class="section-kicker">01 / Panorama executivo</div>
+<h2>Antes de acelerar,<br>precisávamos validar a resposta.</h2>
+<p class="section-intro">Este primeiro ciclo teve uma função essencial: colocar o perfil novamente em movimento, ampliar a frequência e observar quais formatos geram atenção. Ainda sem uma operação estruturada de tráfego pago, já aparecem sinais positivos de distribuição e crescimento.</p>
+<div class="metric-grid">
+<div class="metric"><strong>109 mil</strong><span>Visualizações em novembro</span></div>
+<div class="metric"><strong>+147%</strong><span>vs. outubro</span></div>
+<div class="metric"><strong>3,1 mil</strong><span>Seguidores</span></div>
+<div class="metric"><strong>+39</strong><span>Seguidores vs. outubro</span></div>
+</div>
+<div class="pair">
+<article class="panel"><span class="label">Sinal mais importante</span><div class="large-number">30%</div><p>das visualizações de novembro vieram de <strong>não seguidores</strong>. Esse volume cresceu <strong>299%</strong> em relação a outubro, indicando que o conteúdo começou a ultrapassar com mais força a própria base.</p></article>
+<article class="panel"><span class="label">Leitura estratégica</span><div class="large-number">Orgânico</div><p>Os resultados atuais foram construídos principalmente por publicação e circulação orgânica. Isso nos dá uma base útil para decidir <strong>o que merece receber mídia</strong> no próximo ciclo, em vez de começar tráfego sem referências.</p></article>
+</div>
+<div class="note"><strong>O ponto central deste relatório</strong> O objetivo desta etapa não era provar o potencial máximo do perfil, e sim criar movimento, identificar resposta e formar uma primeira base de conteúdo. A entrada de mídia paga será usada agora para ampliar distribuição e testar escala com mais controle.</div>
+</div></section>
+
+<section class="report-section" id="novembro"><div class="shell">
+<div class="section-kicker">02 / Novembro</div>
+<h2>O mês em que<br>a curva mudou.</h2>
+<p class="section-intro">Novembro concentrou o principal avanço do período. O salto de visualizações veio acompanhado por mais visitas ao perfil e expansão da audiência para além dos seguidores atuais.</p>
+<div class="split3">
+<article class="panel"><span class="label">Visualizações</span><div class="growth">109 mil</div><p><strong>+147%</strong> em relação a outubro.</p></article>
+<article class="panel"><span class="label">Descoberta por não seguidores</span><div class="growth">+299%</div><p>A parcela de visualizações de não seguidores chegou a <strong>30%</strong>.</p></article>
+<article class="panel"><span class="label">Crescimento da base</span><div class="growth">+39</div><p>seguidores em relação ao mês anterior, levando o perfil à faixa de <strong>3,1 mil seguidores</strong>.</p></article>
+</div>
+<div class="note"><strong>Por que isso importa</strong> Crescimento de não seguidores é um dos sinais mais úteis neste estágio, porque indica capacidade de descoberta. A mídia paga entra justamente para ampliar essa exposição e acelerar testes de formatos, públicos e mensagens.</div>
+</div></section>
+
+<section class="report-section" id="reels"><div class="shell">
+<div class="section-kicker">03 / Conteúdo em vídeo</div>
+<h2>Vídeo já mostrou<br>capacidade de resposta.</h2>
+<p class="section-intro">Nos 90 dias analisados, 9 Reels somaram 34 mil visualizações e alcançaram 14 mil visualizadores. No recorte mais recente de 30 dias, 6 Reels geraram 22 mil visualizações.</p>
+<div class="metric-grid">
+<div class="metric"><strong>34 mil</strong><span>Views de Reels / 90 dias</span></div>
+<div class="metric"><strong>14 mil</strong><span>Visualizadores / 90 dias</span></div>
+<div class="metric"><strong>6,7 mil</strong><span>Curtidas / 90 dias</span></div>
+<div class="metric"><strong>217</strong><span>Compartilhamentos / 90 dias</span></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Recorte</th><th>Reels</th><th>Visualizações</th><th>Visualizadores</th><th>Curtidas</th><th>Comentários</th><th>Compart.</th><th>Salvos</th></tr></thead><tbody>
+<tr><th>90 dias</th><td>9</td><td>34 mil</td><td>14 mil</td><td>6,7 mil</td><td>243</td><td>217</td><td>32</td></tr>
+<tr><th>30 dias</th><td>6</td><td>22 mil</td><td>9,1 mil</td><td>2,3 mil</td><td>142</td><td>104</td><td>12</td></tr>
+</tbody></table></div>
+<div class="pair">
+<article class="panel"><span class="label">Conteúdo que chamou atenção</span><div class="huge">+3,3 mil</div><p>Um dos Reels ultrapassou 3,3 mil visualizações e foi apontado pelo próprio Instagram como superior aos demais conteúdos do mês anterior. O formato combina <strong>imagem simples + contexto + texto narrativo</strong>.</p></article>
+<article class="panel"><span class="label">O que testar a partir disso</span><h3>Transformar bons sinais em séries.</h3><p>Repetir a lógica de storytelling em novas situações: viagens, bastidores, premiações, rotina profissional, reflexões e momentos de conquista. O objetivo é identificar padrões reproduzíveis, não depender de um único vídeo.</p></article>
+</div>
+</div></section>
+
+<section class="report-section" id="publico"><div class="shell">
+<div class="section-kicker">04 / Quem já acompanha</div>
+<h2>Uma audiência adulta,<br>concentrada e regional.</h2>
+<p class="section-intro">O perfil apresenta concentração clara entre 25 e 44 anos, com predominância masculina e forte presença em Curitiba. Isso fornece uma referência inicial importante para conteúdo e segmentação de mídia.</p>
+<div class="pair">
+<article class="panel"><span class="label">Faixa etária</span>
+<div class="meter-row"><span>25–34</span><div class="meter-track"><i style="width:52.8%"></i></div><b>28,5%</b></div>
+<div class="meter-row"><span>35–44</span><div class="meter-track"><i style="width:100%"></i></div><b>54,0%</b></div>
+<div class="meter-row"><span>45–54</span><div class="meter-track"><i style="width:20.7%"></i></div><b>11,2%</b></div>
+<p><strong>82,5%</strong> da base está entre 25 e 44 anos.</p>
+</article>
+<article class="panel"><span class="label">Gênero</span><div class="large-number">60,7%</div><p>Homens, contra <strong>39,3% de mulheres</strong>. O dado não deve limitar a comunicação, mas ajuda a entender a composição atual do público.</p></article>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Principais cidades</th><th>Participação</th><th>Principais países</th><th>Participação</th></tr></thead><tbody>
+<tr><th>Curitiba</th><td>55,8%</td><th>Brasil</th><td>94,6%</td></tr>
+<tr><th>Londrina</th><td>8,2%</td><th>Estados Unidos</th><td>2,0%</td></tr>
+<tr><th>São Paulo</th><td>4,4%</td><th>Portugal</th><td>0,3%</td></tr>
+<tr><th>São José dos Pinhais</th><td>3,7%</td><th>Espanha</th><td>0,3%</td></tr>
+<tr><th>Belo Horizonte</th><td>2,3%</td><th>Reino Unido</th><td>0,2%</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Aplicação para mídia</strong> O histórico atual permite começar testes com segmentações geográficas e comportamentais mais próximas da audiência já existente, sem impedir expansão para novos públicos. O aprendizado deve vir da comparação entre grupos, não de uma única segmentação fixa.</div>
+</div></section>
+
+<section class="report-section" id="ritmo"><div class="shell">
+<div class="section-kicker">05 / Frequência e janela de atenção</div>
+<h2>Consistência começa<br>a criar memória.</h2>
+<p class="section-intro">Em novembro foram publicados 6 Reels, 9 posts e 181 Stories. A frequência ajuda a manter o perfil presente e cria mais pontos de contato para transformar atenção em familiaridade.</p>
+<div class="metric-grid">
+<div class="metric"><strong>6</strong><span>Reels em novembro</span></div>
+<div class="metric"><strong>9</strong><span>Posts em novembro</span></div>
+<div class="metric"><strong>181</strong><span>Stories em novembro</span></div>
+<div class="metric"><strong>196</strong><span>Publicações / Stories somados</span></div>
+</div>
+<div class="pair">
+<article class="panel"><span class="label">Janelas recentes de maior atividade</span><h3>Segunda e terça concentraram os melhores horários.</h3><p><strong>Segunda:</strong> 12h–15h e 18h–21h.<br><strong>Terça:</strong> 18h–21h.</p></article>
+<article class="panel"><span class="label">Uso recomendado</span><h3>Horário ajuda, mas conteúdo continua sendo o principal.</h3><p>Usar essas janelas como prioridade para lançamentos e conteúdos estratégicos, mantendo testes fora delas. O objetivo é construir padrão próprio do perfil ao longo dos próximos meses.</p></article>
+</div>
+</div></section>
+
+<section class="report-section" id="proxima-fase"><div class="shell">
+<div class="section-kicker">06 / Próxima fase</div>
+<h2>Agora entra escala.<br>Com dados, não no escuro.</h2>
+<p class="section-intro">A etapa orgânica criou referências de conteúdo e audiência. A partir daqui, a mídia paga passa a ter uma função objetiva: acelerar distribuição, descobrir novas audiências e aumentar a quantidade de testes em menos tempo.</p>
+<ol class="index-list">
+<li><div><h3>Impulsionar primeiro o que já mostrou resposta</h3><p>Usar os melhores Reels como ponto de partida para mídia, priorizando conteúdos com boa retenção, compartilhamentos ou resposta orgânica. Evitar depender apenas de peças criadas exclusivamente para anúncio.</p></div></li>
+<li><div><h3>Separar campanhas por função</h3><p>Uma frente para ampliar alcance e visualizações; outra para engajamento e crescimento do perfil; posteriormente, quando houver uma ação comercial clara, uma frente específica para conversão.</p></div></li>
+<li><div><h3>Criar três linhas editoriais recorrentes</h3><p><strong>Trajetória e bastidores:</strong> conquistas, viagens, premiações e rotina. <strong>Autoridade:</strong> aprendizados, visão profissional e experiências. <strong>Histórias:</strong> vídeos curtos com texto e narrativa, explorando o formato que já recebeu destaque do Instagram.</p></div></li>
+<li><div><h3>Testar públicos sem abandonar a base atual</h3><p>Começar com referências próximas da audiência existente e abrir grupos de teste para novas regiões e interesses. O objetivo é descobrir onde o custo de atenção e interação é mais eficiente.</p></div></li>
+<li><div><h3>Transformar crescimento em acompanhamento mensal</h3><p>Comparar mensalmente visualizações, alcance de não seguidores, visualizadores únicos, visitas ao perfil, crescimento da base e desempenho dos principais vídeos. A evolução deve ser lida por tendência, não por uma postagem isolada.</p></div></li>
+<li><div><h3>Construir uma camada de conversão no médio prazo</h3><p>Quando houver uma oferta, evento, convite ou ação comercial definida, conectar conteúdo e mídia a uma página, formulário ou WhatsApp rastreável para medir o que acontece depois da visualização.</p></div></li>
+</ol>
+<h3>Horizonte de 30, 90 e 180 dias</h3>
+<div class="split3">
+<article class="panel"><span class="label">Próximos 30 dias</span><p>Iniciar mídia paga, selecionar 3 a 5 conteúdos para teste, manter frequência e registrar custo por visualização, alcance e visita ao perfil.</p></article>
+<article class="panel"><span class="label">Próximos 90 dias</span><p>Consolidar séries de conteúdo, identificar os temas que mais alcançam não seguidores e formar públicos de remarketing com quem já assistiu e interagiu.</p></article>
+<article class="panel"><span class="label">Próximos 180 dias</span><p>Usar o histórico acumulado para conectar audiência, autoridade e ações comerciais, com campanhas orientadas a objetivos mais próximos de negócio.</p></article>
+</div>
+<div class="note"><strong>Expectativa realista</strong> A entrada de tráfego pago aumenta a capacidade de distribuição e teste, mas não garante crescimento linear. O ganho vem da combinação entre frequência, qualidade do conteúdo, segmentação, investimento e aprendizado contínuo.</div>
+<div class="bottom-cta"><div><div class="section-kicker">LosBuenos / Estratégia + Conteúdo + Performance</div><h3>O primeiro ciclo gerou sinais.<br>Agora vamos transformar sinais em direção.</h3></div></div>
+</div></section>
+
+<section class="report-section"><div class="shell">
+<div class="section-kicker">07 / Como ler este relatório</div>
+<h2>Dados com contexto.</h2>
+<div class="pair">
+<div><p><strong>Visualizações:</strong> vezes em que o conteúdo foi visto, podendo incluir repetições da mesma pessoa.</p><p><strong>Visualizadores:</strong> número aproximado de contas que visualizaram Reels no período.</p><p><strong>Não seguidores:</strong> parcela das visualizações proveniente de pessoas que ainda não seguem o perfil.</p></div>
+<div><p><strong>Interações:</strong> curtidas, comentários, compartilhamentos, reposts e salvamentos ajudam a indicar resposta ao conteúdo, mas não equivalem a resultado comercial.</p><p><strong>Seguidores:</strong> crescimento da base é um indicador de audiência, não de faturamento.</p><p><strong>Mídia paga:</strong> entra no próximo ciclo para ampliar distribuição e acelerar aprendizado, não para substituir conteúdo orgânico.</p></div>
+</div>
+<p class="fine">Fonte: Insights do Instagram do perfil @joao89vaz, recortes de novembro, 30 dias e 90 dias, consultados em 13/12/2026. Os percentuais e volumes seguem a apresentação da própria plataforma. O relatório prioriza leitura estratégica de evolução e não atribui causalidade exclusiva às ações da LosBuenos.</p>
+</div></section>
+</main>
+<footer class="report-footer shell"><span>© 2026 LosBuenos · Relatório MetLife Legends</span><span>SET • OUT • NOV • DEZ 2026</span></footer>
+<script src="../../../assets/js/config.js"></script>
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
