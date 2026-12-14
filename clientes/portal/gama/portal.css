@@ -36,3 +36,52 @@ body {
 @media (max-width: 760px) {
   body { background-attachment: scroll; }
 }
+
+
+/* Client auth gate */
+.auth-gate{
+  position:fixed;inset:0;z-index:500;display:grid;place-items:center;
+  background:#050505;overflow:hidden;padding:24px;
+}
+.auth-bg-logo{
+  position:absolute;width:min(78vw,1050px);opacity:.055;filter:blur(10px) brightness(2);
+  transform:rotate(-7deg);pointer-events:none;user-select:none;
+}
+.auth-card{
+  position:relative;z-index:3;width:min(430px,100%);padding:34px;
+  border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  background:rgba(10,10,10,.72);backdrop-filter:blur(18px);
+  box-shadow:0 30px 90px #0009;
+}
+.auth-logo{width:142px;height:64px;object-fit:contain;object-position:left;filter:brightness(0) invert(1);margin-bottom:28px}
+.auth-eyebrow{font-size:10px;letter-spacing:.18em;color:#80857c;margin:0 0 12px}
+.auth-card h1{font-family:National,Arial,sans-serif;font-size:38px;line-height:1.05;margin:0 0 12px;color:#f1f1ed}
+.auth-copy{color:#90958c;font-size:13px;line-height:1.55;margin:0 0 24px}
+.auth-card label{display:block;font-size:11px;color:#92968f;margin:15px 0 7px}
+.auth-card input{
+  width:100%;border:1px solid rgba(255,255,255,.15);border-radius:9px;
+  background:#0b0c0b;color:#f5f5f1;padding:13px 14px;outline:none
+}
+.auth-card input:focus{border-color:#c9b170;box-shadow:0 0 0 3px rgba(201,177,112,.08)}
+.auth-submit{width:100%;margin-top:22px}
+.auth-status{min-height:18px;font-size:11px;color:#9da298;margin:12px 0 0;text-align:center}
+.auth-orbits{position:absolute;width:270px;height:270px;top:12%;right:12%;opacity:.45}
+.auth-orbits i{
+  position:absolute;inset:50%;width:12px;height:12px;margin:-6px;border-radius:50%;
+  background:#d6c8a1;transform-origin:0 0;
+  animation:lbOrbit 3.2s linear infinite;
+}
+.auth-orbits i:nth-child(2){animation-duration:4.1s;animation-delay:-1.4s;background:#7f8c76}
+.auth-orbits i:nth-child(3){animation-duration:5.2s;animation-delay:-2.1s;background:#b9b9b0}
+.auth-orbits i:nth-child(4){animation-duration:6.4s;animation-delay:-3.3s;background:#6b6250}
+.auth-orbits i:nth-child(1){--r:72px}
+.auth-orbits i:nth-child(2){--r:100px}
+.auth-orbits i:nth-child(3){--r:128px}
+.auth-orbits i:nth-child(4){--r:52px}
+@keyframes lbOrbit{to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+body.auth-locked{overflow:hidden}
+@media(max-width:760px){
+  .auth-card{padding:26px}.auth-card h1{font-size:32px}
+  .auth-orbits{width:210px;height:210px;top:7%;right:-40px}
+}
+@media(prefers-reduced-motion:reduce){.auth-orbits i{animation:none}}
