@@ -1,4 +1,23 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#131313"><title>GAMA · Espaço do cliente | LosBuenos</title><link rel="stylesheet" href="./portal.css?v=dark1"></head><body><canvas id="dissolve-canvas" aria-hidden="true"></canvas>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#131313"><title>GAMA · Espaço do cliente | LosBuenos</title><link rel="stylesheet" href="./portal.css?v=dark1"></head><body>
+<div class="auth-gate" id="authGate" hidden>
+  <img class="auth-bg-logo" src="../../../assets/brand/logo-losbuenos.svg" alt="" aria-hidden="true">
+  <div class="auth-orbits" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+  </div>
+  <form class="auth-card" id="authForm" autocomplete="on">
+    <img class="auth-logo" src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos">
+    <p class="auth-eyebrow">ESPAÇO DO CLIENTE</p>
+    <h1>Bem-vindo de volta.</h1>
+    <p class="auth-copy">Entre para acessar seu calendário, aprovações e materiais.</p>
+    <label for="authUser">Usuário</label>
+    <input id="authUser" name="username" autocomplete="username" placeholder="@usuario" required>
+    <label for="authPassword">Senha</label>
+    <input id="authPassword" name="password" type="password" autocomplete="current-password" required>
+    <button class="button primary auth-submit" type="submit">ENTRAR</button>
+    <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<canvas id="dissolve-canvas" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Pular para o conteúdo</a><div class="menu-backdrop" id="backdrop" hidden></div>
 <aside class="sidebar" id="sidebar"><a class="brand" href="../../../" aria-label="LosBuenos, início"><img src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"></a><div class="portal-label">ESPAÇO DO CLIENTE</div><div class="client"><span class="client-initial">G</span><div><strong>GAMA Contabilidade</strong><small>Conteúdo com direção.</small></div></div><nav id="navigation" aria-label="Menu do cliente"></nav><div class="sidebar-bottom"><p>Estratégia que faz sentido.<br>Comunicação que acontece.</p><span class="portal-status">Portal consolidado</span><small>Piloto LosBuenos</small></div></aside>
 <div class="page"><header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div class="breadcrumb">LOSBUENOS <span>/</span> GAMA</div><div class="top-controls"><label class="sr-only" for="scope">Mês de referência</label><select id="scope"></select><span class="avatar" aria-label="Gabriel">G</span></div></header>
