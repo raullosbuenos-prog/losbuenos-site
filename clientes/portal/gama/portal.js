@@ -1,10 +1,10 @@
-import {LABELS,decisionFor,weekStats,formatDate,captionText,missingComments,buildSummary,whatsappUrl,validateData} from '../../aprovacoes/gama/model.mjs';
+import {LABELS,decisionFor,weekStats,formatDate,captionText,missingComments,buildSummary,whatsappUrl,validateData} from './model.mjs';
 import {monthPosts,monthCells,visibleFeed,moveItem} from './portal-model.mjs';
 const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.portal.gama.feed.v1';
-const base=new URL('../../aprovacoes/gama/',location.href),image=s=>new URL(s.src,base).href;
+const base=new URL('./',location.href),image=s=>new URL(s.src,base).href;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>/^https:\/\//.test(s)?s:'#';
-let data,state={},orders={},view='inicio',month='',filter='all',search='',activePost,slide=0,summary='',focusReturn,toastTimer;
+let data,state={},orders={},view='inicio',month='',filter='all',search='',activePost,slide=0,summary='',focusReturn,toastTimer;const SYNC_ENDPOINT='';
 const sections=[['inicio','Meu espaço','home'],['aprovacoes','Aprovações','check'],['feed','Prévia do feed','grid'],['calendario','Calendário','calendar'],['biblioteca','Biblioteca','folder'],['direcao','Direção editorial','compass'],['resultados','Resultados','chart']];
 const shapes={home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/>',check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',folder:'<path d="M3 7h7l2 2h9v11H3Z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5Z"/>',chart:'<path d="M4 20V12M12 20V4M20 20V8"/>'};
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}}
@@ -47,7 +47,7 @@ function initEvents(){window.addEventListener('hashchange',navigate);window.addE
  document.addEventListener('input',e=>{if(e.target.id==='postComment'){state[activePost.id]={...decisionFor(state,activePost.id),comment:e.target.value.slice(0,1200)};write(KEY,state);$('#commentCount').textContent=`${e.target.value.length} / 1200`;}else if(e.target.id==='search'){search=e.target.value;$('#approvalGrid').innerHTML=approvalGrid();}});
  for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('close',render);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(dialog);}});}
 }
-async function load(){try{const res=await fetch(new URL('data.json',base),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página ou abra a aprovação original.</p><a class="button primary" href="../../aprovacoes/gama/">Abrir aprovação</a></section>';}}
+async function load(){try{const res=await fetch(new URL('./data.json',location.href),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página. Se o problema persistir, fale com a LosBuenos.</p></section>';}}
 load();
 
 // Reuse the LosBuenos homepage effect only for precise pointers and full motion.
