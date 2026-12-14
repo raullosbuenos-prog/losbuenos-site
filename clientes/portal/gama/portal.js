@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.por
 const base=new URL('./',location.href),image=s=>new URL(s.src,base).href;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>/^https:\/\//.test(s)?s:'#';
-let data,state={},orders={},view='inicio',month='',filter='all',search='',activePost,slide=0,summary='',focusReturn,toastTimer;const SYNC_ENDPOINT='';
+let data,state={},orders={},view='inicio',month='',filter='all',search='',activePost,slide=0,summary='',summaryWeek=null,focusReturn,toastTimer;const SYNC_ENDPOINT=String(window.GAMA_PORTAL_SYNC?.endpoint||'').trim();
 const sections=[['inicio','Meu espaço','home'],['aprovacoes','Aprovações','check'],['feed','Prévia do feed','grid'],['calendario','Calendário','calendar'],['biblioteca','Biblioteca','folder'],['direcao','Direção editorial','compass'],['resultados','Resultados','chart']];
 const shapes={home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/>',check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',folder:'<path d="M3 7h7l2 2h9v11H3Z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5Z"/>',chart:'<path d="M4 20V12M12 20V4M20 20V8"/>'};
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}}
@@ -39,10 +39,48 @@ function showPost(id){activePost=data.weeks.flatMap(w=>w.posts).find(p=>p.id===i
 function postContent(){const p=activePost,d=decisionFor(state,p.id),s=p.slides[slide];$('#postDialogDate').textContent=`${formatDate(p.date)} · ${p.type==='card'?'Card':'Carrossel'}`;$('#postDialogTitle').textContent=p.title;$('#postDialogContent').innerHTML=`<div class="post-detail"><div><div class="detail-media">${s?`<img src="${image(s)}" alt="${escape(s.alt)}">`:'<p>Arte ainda não disponível.</p>'}${p.slides.length>1?`<span class="slide-count">${slide+1} / ${p.slides.length}</span><button class="carousel-control prev" data-slide="-1" aria-label="Arte anterior" ${slide===0?'disabled':''}>‹</button><button class="carousel-control next" data-slide="1" aria-label="Próxima arte" ${slide===p.slides.length-1?'disabled':''}>›</button>`:''}</div>${s?`<p class="hint"><a href="${image(s)}" target="_blank" rel="noopener noreferrer">Abrir arte ampliada</a></p>`:''}${p.notice?`<div class="callout">${escape(p.notice)}</div>`:''}</div><div class="detail-copy"><h3>LEGENDA</h3><div class="detail-caption">${escape(p.caption)}</div><p class="cta">${escape(p.cta)}</p><p class="tags">${escape(p.hashtags)}</p><button class="button small" id="copyCaption">Copiar legenda</button>${p.sources.length?`<details class="hint" style="margin-top:15px"><summary>Fontes</summary>${p.sources.map((u,i)=>`<p><a href="${safeURL(escape(u))}" target="_blank" rel="noopener noreferrer">Fonte ${i+1}</a></p>`).join('')}</details>`:''}${p.editorialNote?`<div class="callout">${escape(p.editorialNote)}</div>`:''}</div></div><section class="decision"><h3>Como seguimos com este conteúdo?</h3><div class="decision-options">${[['approved','Aprovar'],['changes','Pedir ajuste'],['rejected','Não aprovar']].map(([s,l])=>`<button data-decision="${s}" aria-pressed="${d.status===s}">${l}</button>`).join('')}</div><label for="postComment">Seu comentário ${['changes','rejected'].includes(d.status)?'(descreva o ajuste ou motivo)':'(opcional)'}</label><textarea id="postComment" maxlength="1200" placeholder="Ex.: na lâmina 2, ajustar o título…">${escape(d.comment)}</textarea><div class="decision-footer"><span id="commentCount">${d.comment.length} / 1200</span><button class="quiet" id="clearDecision">Limpar decisão</button></div></section><div class="dialog-buttons"><button class="button secondary" data-close>Voltar</button><button class="button primary" data-summary="${currentWeek(p.id).id}">Revisar resumo da semana</button></div>`;attachSwipe();}
 function attachSwipe(){const el=$('.detail-media');let x,y;el?.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});el?.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){slide=Math.max(0,Math.min(activePost.slides.length-1,slide+(dx<0?1:-1)));postContent();}},{passive:true});}
 function closeDialog(el){el.close();focusReturn?.focus();}
-function showSummary(id){const w=data.weeks.find(w=>w.id===id);if(!w)return;const needs=missingComments(w,state);if(needs.length){if($('#postDialog').open)$('#postDialog').close();showPost(needs[0].id);$('#postComment').focus();toast('Descreva o ajuste ou o motivo antes de enviar o resumo.');return;}if($('#postDialog').open)$('#postDialog').close();focusReturn=document.activeElement;summary=buildSummary(data,w,state);const s=weekStats(w,state);$('#summaryContent').innerHTML=`<p class="hint">${escape(w.label)} · ${formatDate(w.start)} a ${formatDate(w.end)}</p>${s.pending?`<div class="callout">${s.pending} ${s.pending===1?'conteúdo permanece pendente':'conteúdos permanecem pendentes'}. Isso também será informado.</div>`:''}`+w.posts.map(p=>{const d=decisionFor(state,p.id);return `<section class="summary-row"><h3>${formatDate(p.date)} · ${escape(p.title)}</h3>${badge(p)}${d.comment?`<p>${escape(d.comment)}</p>`:''}${p.notice?`<p>${escape(p.notice)}</p>`:''}</section>`;}).join('');$('#sendSummary').href=whatsappUrl(data.whatsapp,summary);$('#summaryDialog').showModal();}
+async function syncWeekDecisions(week){
+  if(!SYNC_ENDPOINT)return {ok:false,mode:'local',error:'Sincronização ainda não configurada'};
+  const decisions=week.posts.map(p=>({id:p.id,...decisionFor(state,p.id)}));
+  const res=await fetch(SYNC_ENDPOINT,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'saveDecisions',decisions})
+  });
+  if(!res.ok)throw new Error('Falha ao contatar a planilha');
+  const payload=await res.json();
+  if(!payload?.ok)throw new Error(payload?.error||'A planilha não confirmou o salvamento');
+  return payload;
+}
+function showSummary(id){const w=data.weeks.find(w=>w.id===id);if(!w)return;summaryWeek=w;const needs=missingComments(w,state);if(needs.length){if($('#postDialog').open)$('#postDialog').close();showPost(needs[0].id);$('#postComment').focus();toast('Descreva o ajuste ou o motivo antes de enviar o resumo.');return;}if($('#postDialog').open)$('#postDialog').close();focusReturn=document.activeElement;summary=buildSummary(data,w,state);const s=weekStats(w,state);$('#summaryContent').innerHTML=`<p class="hint">${escape(w.label)} · ${formatDate(w.start)} a ${formatDate(w.end)}</p>${s.pending?`<div class="callout">${s.pending} ${s.pending===1?'conteúdo permanece pendente':'conteúdos permanecem pendentes'}. Isso também será informado.</div>`:''}`+w.posts.map(p=>{const d=decisionFor(state,p.id);return `<section class="summary-row"><h3>${formatDate(p.date)} · ${escape(p.title)}</h3>${badge(p)}${d.comment?`<p>${escape(d.comment)}</p>`:''}${p.notice?`<p>${escape(p.notice)}</p>`:''}</section>`;}).join('');$('#sendSummary').href=whatsappUrl(data.whatsapp,summary);$('#sendSummary').dataset.sync=SYNC_ENDPOINT?'sheet':'local';$('#summaryDialog').showModal();}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado.');}catch{toast('A cópia não foi permitida pelo navegador. Selecione o texto para copiar.');}}
 function setDecision(status){state[activePost.id]={...decisionFor(state,activePost.id),status};write(KEY,state);postContent();render();}
-function initEvents(){window.addEventListener('hashchange',navigate);window.addEventListener('storage',e=>{if(e.key===KEY){state=read(KEY,{});render();if($('#postDialog').open)postContent();}});$('#scope').addEventListener('change',e=>{month=e.target.value;render();});$('#menuToggle').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('open');$('#backdrop').hidden=!open;$('#menuToggle').setAttribute('aria-expanded',String(open));});$('#backdrop').addEventListener('click',closeMenu);$('#copySummary').addEventListener('click',()=>copy(summary));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+function initEvents(){window.addEventListener('hashchange',navigate);window.addEventListener('storage',e=>{if(e.key===KEY){state=read(KEY,{});render();if($('#postDialog').open)postContent();}});$('#scope').addEventListener('change',e=>{month=e.target.value;render();});$('#menuToggle').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('open');$('#backdrop').hidden=!open;$('#menuToggle').setAttribute('aria-expanded',String(open));});$('#backdrop').addEventListener('click',closeMenu);$('#copySummary').addEventListener('click',()=>copy(summary));
+  $('#sendSummary').addEventListener('click',async e=>{
+    if(!SYNC_ENDPOINT){
+      toast('Modo local: a sincronização com a planilha ainda não foi ativada.');
+      return;
+    }
+    e.preventDefault();
+    if(!summaryWeek)return;
+    const href=$('#sendSummary').href;
+    const popup=window.open('about:blank','_blank');
+    try{
+      $('#sendSummary').setAttribute('aria-busy','true');
+      $('#sendSummary').textContent='Salvando na planilha…';
+      const saved=await syncWeekDecisions(summaryWeek);
+      toast('Decisões salvas na planilha. Abrindo WhatsApp…');
+      if(popup)popup.location.href=href;else window.location.href=href;
+    }catch(err){
+      popup?.close();
+      toast('Não foi possível salvar na planilha. O WhatsApp não foi aberto.');
+      console.error(err);
+    }finally{
+      $('#sendSummary').removeAttribute('aria-busy');
+      $('#sendSummary').textContent='Abrir WhatsApp';
+    }
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
  document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.post)showPost(el.dataset.post);else if(el.dataset.filter){filter=el.dataset.filter;render();}else if(el.dataset.decision)setDecision(el.dataset.decision);else if(el.dataset.slide){slide=Math.max(0,Math.min(activePost.slides.length-1,slide+Number(el.dataset.slide)));postContent();}else if(el.dataset.summary)showSummary(el.dataset.summary);else if(el.dataset.move){const order=visibleFeed(posts(),orders[month]).map(p=>p.id);orders[month]=moveItem(order,el.dataset.move,Number(el.dataset.delta));write(ORDER,orders);render();}else if(el.id==='resetFeed'){delete orders[month];write(ORDER,orders);render();toast('Ordem por data restaurada.');}else if(el.id==='clearDecision'){state[activePost.id]={status:'pending',comment:''};write(KEY,state);postContent();render();}else if(el.id==='copyCaption')copy(captionText(activePost));else if(el.hasAttribute('data-close'))closeDialog(el.closest('dialog'));});
  document.addEventListener('input',e=>{if(e.target.id==='postComment'){state[activePost.id]={...decisionFor(state,activePost.id),comment:e.target.value.slice(0,1200)};write(KEY,state);$('#commentCount').textContent=`${e.target.value.length} / 1200`;}else if(e.target.id==='search'){search=e.target.value;$('#approvalGrid').innerHTML=approvalGrid();}});
  for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('close',render);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(dialog);}});}
