@@ -1,6 +1,6 @@
 import {LABELS,decisionFor,weekStats,formatDate,captionText,missingComments,buildSummary,whatsappUrl,validateData} from './model.mjs';
 import {monthPosts,monthCells,visibleFeed,moveItem} from './portal-model.mjs';
-const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.portal.gama.feed.v1';
+const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.portal.gama.feed.v1',AUTH_TOKEN_KEY='los.portal.gama.session.v1';
 const base=new URL('./',location.href),image=s=>new URL(s.src,base).href;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>/^https:\/\//.test(s)?s:'#';
@@ -39,18 +39,25 @@ function showPost(id){activePost=data.weeks.flatMap(w=>w.posts).find(p=>p.id===i
 function postContent(){const p=activePost,d=decisionFor(state,p.id),s=p.slides[slide];$('#postDialogDate').textContent=`${formatDate(p.date)} · ${p.type==='card'?'Card':'Carrossel'}`;$('#postDialogTitle').textContent=p.title;$('#postDialogContent').innerHTML=`<div class="post-detail"><div><div class="detail-media">${s?`<img src="${image(s)}" alt="${escape(s.alt)}">`:'<p>Arte ainda não disponível.</p>'}${p.slides.length>1?`<span class="slide-count">${slide+1} / ${p.slides.length}</span><button class="carousel-control prev" data-slide="-1" aria-label="Arte anterior" ${slide===0?'disabled':''}>‹</button><button class="carousel-control next" data-slide="1" aria-label="Próxima arte" ${slide===p.slides.length-1?'disabled':''}>›</button>`:''}</div>${s?`<p class="hint"><a href="${image(s)}" target="_blank" rel="noopener noreferrer">Abrir arte ampliada</a></p>`:''}${p.notice?`<div class="callout">${escape(p.notice)}</div>`:''}</div><div class="detail-copy"><h3>LEGENDA</h3><div class="detail-caption">${escape(p.caption)}</div><p class="cta">${escape(p.cta)}</p><p class="tags">${escape(p.hashtags)}</p><button class="button small" id="copyCaption">Copiar legenda</button>${p.sources.length?`<details class="hint" style="margin-top:15px"><summary>Fontes</summary>${p.sources.map((u,i)=>`<p><a href="${safeURL(escape(u))}" target="_blank" rel="noopener noreferrer">Fonte ${i+1}</a></p>`).join('')}</details>`:''}${p.editorialNote?`<div class="callout">${escape(p.editorialNote)}</div>`:''}</div></div><section class="decision"><h3>Como seguimos com este conteúdo?</h3><div class="decision-options">${[['approved','Aprovar'],['changes','Pedir ajuste'],['rejected','Não aprovar']].map(([s,l])=>`<button data-decision="${s}" aria-pressed="${d.status===s}">${l}</button>`).join('')}</div><label for="postComment">Seu comentário ${['changes','rejected'].includes(d.status)?'(descreva o ajuste ou motivo)':'(opcional)'}</label><textarea id="postComment" maxlength="1200" placeholder="Ex.: na lâmina 2, ajustar o título…">${escape(d.comment)}</textarea><div class="decision-footer"><span id="commentCount">${d.comment.length} / 1200</span><button class="quiet" id="clearDecision">Limpar decisão</button></div></section><div class="dialog-buttons"><button class="button secondary" data-close>Voltar</button><button class="button primary" data-summary="${currentWeek(p.id).id}">Revisar resumo da semana</button></div>`;attachSwipe();}
 function attachSwipe(){const el=$('.detail-media');let x,y;el?.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});el?.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){slide=Math.max(0,Math.min(activePost.slides.length-1,slide+(dx<0?1:-1)));postContent();}},{passive:true});}
 function closeDialog(el){el.close();focusReturn?.focus();}
-async function syncWeekDecisions(week){
-  if(!SYNC_ENDPOINT)return {ok:false,mode:'local',error:'Sincronização ainda não configurada'};
-  const decisions=week.posts.map(p=>({id:p.id,...decisionFor(state,p.id)}));
+async function apiPost(payload){
   const res=await fetch(SYNC_ENDPOINT,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'saveDecisions',decisions})
+    body:JSON.stringify(payload)
   });
-  if(!res.ok)throw new Error('Falha ao contatar a planilha');
-  const payload=await res.json();
-  if(!payload?.ok)throw new Error(payload?.error||'A planilha não confirmou o salvamento');
-  return payload;
+  if(!res.ok)throw new Error('Falha ao contatar o serviço');
+  const data=await res.json();
+  if(!data?.ok)throw new Error(data?.error||'O serviço não confirmou a operação');
+  return data;
+}
+function authToken(){return sessionStorage.getItem(AUTH_TOKEN_KEY)||'';}
+function setAuthToken(token){token?sessionStorage.setItem(AUTH_TOKEN_KEY,token):sessionStorage.removeItem(AUTH_TOKEN_KEY);}
+async function syncWeekDecisions(week){
+  if(!SYNC_ENDPOINT)return {ok:false,mode:'local',error:'Sincronização ainda não configurada'};
+  const token=authToken();
+  if(!token)throw new Error('Sessão expirada. Entre novamente.');
+  const decisions=week.posts.map(p=>({id:p.id,...decisionFor(state,p.id)}));
+  return apiPost({action:'saveDecisions',token,decisions});
 }
 function showSummary(id){const w=data.weeks.find(w=>w.id===id);if(!w)return;summaryWeek=w;const needs=missingComments(w,state);if(needs.length){if($('#postDialog').open)$('#postDialog').close();showPost(needs[0].id);$('#postComment').focus();toast('Descreva o ajuste ou o motivo antes de enviar o resumo.');return;}if($('#postDialog').open)$('#postDialog').close();focusReturn=document.activeElement;summary=buildSummary(data,w,state);const s=weekStats(w,state);$('#summaryContent').innerHTML=`<p class="hint">${escape(w.label)} · ${formatDate(w.start)} a ${formatDate(w.end)}</p>${s.pending?`<div class="callout">${s.pending} ${s.pending===1?'conteúdo permanece pendente':'conteúdos permanecem pendentes'}. Isso também será informado.</div>`:''}`+w.posts.map(p=>{const d=decisionFor(state,p.id);return `<section class="summary-row"><h3>${formatDate(p.date)} · ${escape(p.title)}</h3>${badge(p)}${d.comment?`<p>${escape(d.comment)}</p>`:''}${p.notice?`<p>${escape(p.notice)}</p>`:''}</section>`;}).join('');$('#sendSummary').href=whatsappUrl(data.whatsapp,summary);$('#sendSummary').dataset.sync=SYNC_ENDPOINT?'sheet':'local';$('#summaryDialog').showModal();}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado.');}catch{toast('A cópia não foi permitida pelo navegador. Selecione o texto para copiar.');}}
@@ -85,8 +92,65 @@ function initEvents(){window.addEventListener('hashchange',navigate);window.addE
  document.addEventListener('input',e=>{if(e.target.id==='postComment'){state[activePost.id]={...decisionFor(state,activePost.id),comment:e.target.value.slice(0,1200)};write(KEY,state);$('#commentCount').textContent=`${e.target.value.length} / 1200`;}else if(e.target.id==='search'){search=e.target.value;$('#approvalGrid').innerHTML=approvalGrid();}});
  for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('close',render);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(dialog);}});}
 }
+function showAuth(message=''){
+  if(!SYNC_ENDPOINT)return;
+  const gate=$('#authGate');
+  gate.hidden=false;
+  document.body.classList.add('auth-locked');
+  $('#authStatus').textContent=message;
+}
+function hideAuth(){
+  const gate=$('#authGate');
+  if(gate)gate.hidden=true;
+  document.body.classList.remove('auth-locked');
+}
+async function validateAuth(){
+  const token=authToken();
+  if(!token)return false;
+  try{
+    await apiPost({action:'validateSession',token});
+    return true;
+  }catch{
+    setAuthToken('');
+    return false;
+  }
+}
+async function boot(){
+  if(!SYNC_ENDPOINT){
+    hideAuth();
+    return load();
+  }
+  showAuth('Validando acesso…');
+  if(await validateAuth()){
+    hideAuth();
+    return load();
+  }
+  showAuth('');
+}
+$('#authForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!SYNC_ENDPOINT)return;
+  const user=$('#authUser').value.trim();
+  const password=$('#authPassword').value;
+  const button=e.currentTarget.querySelector('button[type="submit"]');
+  button.disabled=true;
+  $('#authStatus').textContent='Validando acesso…';
+  try{
+    const result=await apiPost({action:'login',user,password});
+    setAuthToken(result.token);
+    $('#authPassword').value='';
+    hideAuth();
+    await load();
+  }catch(err){
+    $('#authStatus').textContent=err.message||'Não foi possível entrar.';
+    $('#authPassword').select();
+  }finally{
+    button.disabled=false;
+  }
+});
+
 async function load(){try{const res=await fetch(new URL('./data.json',location.href),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página. Se o problema persistir, fale com a LosBuenos.</p></section>';}}
-load();
+boot();
 
 // Reuse the LosBuenos homepage effect only for precise pointers and full motion.
 if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
