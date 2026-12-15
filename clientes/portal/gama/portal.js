@@ -1,6 +1,6 @@
 import {LABELS,decisionFor,weekStats,formatDate,captionText,missingComments,buildSummary,whatsappUrl,validateData} from './model.mjs';
 import {monthPosts,monthCells,visibleFeed,moveItem} from './portal-model.mjs';
-const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.portal.gama.feed.v1',AUTH_TOKEN_KEY='los.portal.gama.session.v1';
+const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.portal.gama.feed.v1',AUTH_TOKEN_KEY='los.portal.gama.session.v1',MIGRATION_KEY='los.portal.gama.sheet-migration.v1';
 const base=new URL('./',location.href),image=s=>new URL(s.src,base).href;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>/^https:\/\//.test(s)?s:'#';
@@ -74,6 +74,25 @@ async function syncOneDecision(id,{quiet=false}={}){
 function scheduleDecisionSync(id){
   clearTimeout(syncTimer);
   syncTimer=setTimeout(()=>syncOneDecision(id,{quiet:true}),650);
+}
+async function migrateLocalDecisionsOnce(){
+  if(localStorage.getItem(MIGRATION_KEY)==='done')return;
+  const reviewed=Object.entries(state)
+    .map(([id,value])=>({id,...decisionFor(state,id)}))
+    .filter(item=>item.status!=='pending');
+  if(!reviewed.length){
+    localStorage.setItem(MIGRATION_KEY,'done');
+    return;
+  }
+  const token=authToken();
+  if(!token)return;
+  try{
+    await apiPost({action:'saveDecisions',token,decisions:reviewed});
+    localStorage.setItem(MIGRATION_KEY,'done');
+    toast('Aprovações anteriores sincronizadas com a planilha.');
+  }catch(err){
+    console.error(err);
+  }
 }
 async function syncWeekDecisions(week){
   if(!SYNC_ENDPOINT)return {ok:false,mode:'local',error:'Sincronização ainda não configurada'};
@@ -178,7 +197,7 @@ $('#authForm')?.addEventListener('submit',async e=>{
   }
 });
 
-async function load(){try{const res=await fetch(new URL('./data.json',location.href),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página. Se o problema persistir, fale com a LosBuenos.</p></section>';}}
+async function load(){try{const res=await fetch(new URL('./data.json',location.href),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();migrateLocalDecisionsOnce();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página. Se o problema persistir, fale com a LosBuenos.</p></section>';}}
 boot();
 
 // Reuse the LosBuenos homepage effect only for precise pointers and full motion.
