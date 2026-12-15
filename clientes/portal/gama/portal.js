@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),KEY='los.aprovacoes.gama.v1',ORDER='los.por
 const base=new URL('./',location.href),image=s=>new URL(s.src,base).href;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeURL=s=>/^https:\/\//.test(s)?s:'#';
-let data,state={},orders={},view='inicio',month='',filter='all',search='',activePost,slide=0,summary='',summaryWeek=null,focusReturn,toastTimer;const SYNC_ENDPOINT=String(window.GAMA_PORTAL_SYNC?.endpoint||'').trim();
+let data,state={},orders={},view='inicio',month='',filter='all',search='',activePost,slide=0,summary='',summaryWeek=null,focusReturn,toastTimer,syncTimer;const SYNC_ENDPOINT=String(window.GAMA_PORTAL_SYNC?.endpoint||'').trim();
 const sections=[['inicio','Meu espaço','home'],['aprovacoes','Aprovações','check'],['feed','Prévia do feed','grid'],['calendario','Calendário','calendar'],['biblioteca','Biblioteca','folder'],['direcao','Direção editorial','compass'],['resultados','Resultados','chart']];
 const shapes={home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/>',check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',folder:'<path d="M3 7h7l2 2h9v11H3Z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5Z"/>',chart:'<path d="M4 20V12M12 20V4M20 20V8"/>'};
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}}
@@ -30,7 +30,13 @@ function feed(){const list=visibleFeed(posts(),orders[month]);return heading('Pr
 function calendar(){const list=posts(),today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());return heading('Calendário','As datas propostas e os conteúdos do mês, organizados para sua revisão.','AGENDA EDITORIAL')+`<section class="panel"><div class="month-nav"><h2>${escape(monthTitle())}</h2><span class="badge">${list.length} conteúdos</span></div><div class="weekday-grid">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<div>${x}</div>`).join('')}</div><div class="month-grid">${monthCells(month).map(c=>`<div class="calendar-cell ${c.outside?'outside':''} ${c.iso===today?'today':''}"><span class="day-number">${c.day}</span>${list.filter(p=>p.date===c.iso).map(p=>`<button class="calendar-event" data-post="${p.id}" data-status="${decisionFor(state,p.id).status}" aria-label="${formatDate(p.date)}: ${escape(p.title)}"><strong>${p.type==='card'?'Card':'Carrossel'}</strong>${escape(p.title)}</button>`).join('')}</div>`).join('')}</div></section><section class="panel"><div class="section-head"><h2>Agenda do mês</h2></div><div class="agenda">${list.map(p=>`<div class="agenda-row"><span class="agenda-date">${p.date.slice(-2)}</span><div><h3>${escape(p.title)}</h3><small>${new Intl.DateTimeFormat('pt-BR',{weekday:'long',timeZone:'UTC'}).format(new Date(p.date+'T12:00:00Z'))} · ${LABELS[decisionFor(state,p.id).status]}</small></div><button class="button small" data-post="${p.id}">Revisar</button></div>`).join('')}</div></section>`;}
 function library(){const approved=posts().filter(p=>decisionFor(state,p.id).status==='approved');return heading('Sua biblioteca','Artes aprovadas nesta revisão, reunidas para baixar. Os arquivos são servidos pelo próprio site.','MATERIAIS DA GAMA')+(approved.length?`<div class="library-grid">${approved.flatMap(p=>p.slides.map((s,i)=>`<article class="asset-card"><a href="${image(s)}" target="_blank" rel="noopener noreferrer"><img src="${image(s)}" alt="${escape(s.alt)}" loading="lazy" width="1080" height="1350"></a><div><h3>${escape(p.title)} · ${i+1}/${p.slides.length}</h3><a href="${image(s)}" download="GAMA-${p.date}-${i+1}.webp">Baixar arte</a></div></article>`)).join('')}</div><p class="hint">Arquivos WebP otimizados para visualização e compartilhamento. Não substituem os PNGs originais de produção. Aprovação é local a este navegador.</p>`:`<div class="empty"><h2>A biblioteca começa com sua aprovação.</h2><p>Assim que você aprovar um conteúdo, as artes disponíveis aparecem aqui para baixar. Ainda não há posts aprovados neste navegador.</p><a href="#aprovacoes" class="button primary">Revisar conteúdos</a></div>`);}
 function direction(){return heading('Direção editorial','As orientações já alinhadas para a comunicação da GAMA, reunidas em um lugar.','CLAREZA ANTES DA ARTE')+`<div class="strategy-grid"><article class="strategy-card"><small>CONTEÚDO</small><h2>Notícia com consequência prática.</h2><p>Reforma tributária, obrigações e novidades contábeis explicadas pelo que muda na rotina das empresas.</p></article><article class="strategy-card"><small>ESPECIALIDADE</small><h2>Construção civil no contexto certo.</h2><p>INSS de obra e a rotina de construtoras, engenheiros e arquitetos. Elementos de obra quando o assunto pede.</p></article><article class="strategy-card"><small>IDENTIDADE</small><h2>Contraste, ritmo e consistência.</h2><p>Alternância entre claro e escuro, tipografia da marca e composição que deixa o conteúdo respirar.</p></article></div><section class="panel" style="margin-top:24px"><h2 style="font-size:21px;font-weight:400">Como aprovar com clareza</h2><p class="hint">Confira a arte e a legenda. Para ajustes, indique a lâmina e o trecho. No fechamento, envie o resumo pelo WhatsApp para que a LosBuenos receba suas observações.</p><p class="hint">Não há aprovação automática por prazo. Um conteúdo só muda de situação quando você registra uma decisão. A aprovação também não publica o post no Instagram.</p></section>`;}
-function results(){return heading('Resultados','Um espaço para acompanhar os relatórios reais da GAMA.','DESEMPENHO')+`<div class="empty"><h2>Os resultados ainda não foram importados.</h2><p>Não há métricas conectadas a este piloto. Quando um relatório validado for incluído, ele poderá ser apresentado aqui, separado do andamento das aprovações.</p><a class="button secondary" href="#inicio">Voltar ao meu espaço</a></div>`;}
+function results(){
+  const reports=Array.isArray(data.results)?data.results:[];
+  const body=reports.length
+    ? `<div class="library-grid">${reports.map(r=>`<article class="asset-card report-card"><div><small class="eyebrow">${escape(r.period||'RELATÓRIO')}</small><h3>${escape(r.title||'Resultados')}</h3><p class="hint">${escape(r.description||'Relatório mensal validado pela LosBuenos.')}</p><a href="${safeURL(escape(r.url))}" target="_blank" rel="noopener noreferrer">Abrir relatório</a></div></article>`).join('')}</div>`
+    : '<div class="empty"><h2>Relatórios mensais aparecerão aqui.</h2><p>A LosBuenos atualiza esta área a partir dos relatórios validados do período. Os dados de aprovação e os relatórios de desempenho permanecem separados.</p><a class="button secondary" href="#inicio">Voltar ao meu espaço</a></div>';
+  return heading('Resultados','Relatórios mensais validados, organizados em um só lugar.','DESEMPENHO')+body;
+}
 function render(){nav();$('#view').innerHTML=({inicio:dashboard,aprovacoes:approvals,feed,calendario:calendar,biblioteca:library,direcao:direction,resultados:results}[view]||dashboard)();}
 function navigate(){const name=location.hash.slice(1).split('?')[0];view=sections.some(s=>s[0]===name)?name:'inicio';closeMenu();render();window.scrollTo({top:0,behavior:'instant'});}
 function closeMenu(){$('#sidebar').classList.remove('open');$('#backdrop').hidden=true;$('#menuToggle').setAttribute('aria-expanded','false');}
@@ -52,6 +58,23 @@ async function apiPost(payload){
 }
 function authToken(){return sessionStorage.getItem(AUTH_TOKEN_KEY)||'';}
 function setAuthToken(token){token?sessionStorage.setItem(AUTH_TOKEN_KEY,token):sessionStorage.removeItem(AUTH_TOKEN_KEY);}
+async function syncOneDecision(id,{quiet=false}={}){
+  if(!SYNC_ENDPOINT)return;
+  const token=authToken();
+  if(!token){if(!quiet)toast('Sessão expirada. Entre novamente para sincronizar.');return;}
+  const decision=decisionFor(state,id);
+  try{
+    await apiPost({action:'saveDecisions',token,decisions:[{id,...decision}]});
+    if(!quiet)toast('Decisão salva na planilha.');
+  }catch(err){
+    console.error(err);
+    toast('A decisão ficou salva neste navegador, mas ainda não sincronizou com a planilha.');
+  }
+}
+function scheduleDecisionSync(id){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncOneDecision(id,{quiet:true}),650);
+}
 async function syncWeekDecisions(week){
   if(!SYNC_ENDPOINT)return {ok:false,mode:'local',error:'Sincronização ainda não configurada'};
   const token=authToken();
@@ -61,7 +84,14 @@ async function syncWeekDecisions(week){
 }
 function showSummary(id){const w=data.weeks.find(w=>w.id===id);if(!w)return;summaryWeek=w;const needs=missingComments(w,state);if(needs.length){if($('#postDialog').open)$('#postDialog').close();showPost(needs[0].id);$('#postComment').focus();toast('Descreva o ajuste ou o motivo antes de enviar o resumo.');return;}if($('#postDialog').open)$('#postDialog').close();focusReturn=document.activeElement;summary=buildSummary(data,w,state);const s=weekStats(w,state);$('#summaryContent').innerHTML=`<p class="hint">${escape(w.label)} · ${formatDate(w.start)} a ${formatDate(w.end)}</p>${s.pending?`<div class="callout">${s.pending} ${s.pending===1?'conteúdo permanece pendente':'conteúdos permanecem pendentes'}. Isso também será informado.</div>`:''}`+w.posts.map(p=>{const d=decisionFor(state,p.id);return `<section class="summary-row"><h3>${formatDate(p.date)} · ${escape(p.title)}</h3>${badge(p)}${d.comment?`<p>${escape(d.comment)}</p>`:''}${p.notice?`<p>${escape(p.notice)}</p>`:''}</section>`;}).join('');$('#sendSummary').href=whatsappUrl(data.whatsapp,summary);$('#sendSummary').dataset.sync=SYNC_ENDPOINT?'sheet':'local';$('#summaryDialog').showModal();}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado.');}catch{toast('A cópia não foi permitida pelo navegador. Selecione o texto para copiar.');}}
-function setDecision(status){state[activePost.id]={...decisionFor(state,activePost.id),status};write(KEY,state);postContent();render();}
+function setDecision(status){
+  const id=activePost.id;
+  state[id]={...decisionFor(state,id),status};
+  write(KEY,state);
+  postContent();
+  render();
+  syncOneDecision(id);
+}
 function initEvents(){window.addEventListener('hashchange',navigate);window.addEventListener('storage',e=>{if(e.key===KEY){state=read(KEY,{});render();if($('#postDialog').open)postContent();}});$('#scope').addEventListener('change',e=>{month=e.target.value;render();});$('#menuToggle').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('open');$('#backdrop').hidden=!open;$('#menuToggle').setAttribute('aria-expanded',String(open));});$('#backdrop').addEventListener('click',closeMenu);$('#copySummary').addEventListener('click',()=>copy(summary));
   $('#sendSummary').addEventListener('click',async e=>{
     if(!SYNC_ENDPOINT){
@@ -88,8 +118,8 @@ function initEvents(){window.addEventListener('hashchange',navigate);window.addE
     }
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
- document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.post)showPost(el.dataset.post);else if(el.dataset.filter){filter=el.dataset.filter;render();}else if(el.dataset.decision)setDecision(el.dataset.decision);else if(el.dataset.slide){slide=Math.max(0,Math.min(activePost.slides.length-1,slide+Number(el.dataset.slide)));postContent();}else if(el.dataset.summary)showSummary(el.dataset.summary);else if(el.dataset.move){const order=visibleFeed(posts(),orders[month]).map(p=>p.id);orders[month]=moveItem(order,el.dataset.move,Number(el.dataset.delta));write(ORDER,orders);render();}else if(el.id==='resetFeed'){delete orders[month];write(ORDER,orders);render();toast('Ordem por data restaurada.');}else if(el.id==='clearDecision'){state[activePost.id]={status:'pending',comment:''};write(KEY,state);postContent();render();}else if(el.id==='copyCaption')copy(captionText(activePost));else if(el.hasAttribute('data-close'))closeDialog(el.closest('dialog'));});
- document.addEventListener('input',e=>{if(e.target.id==='postComment'){state[activePost.id]={...decisionFor(state,activePost.id),comment:e.target.value.slice(0,1200)};write(KEY,state);$('#commentCount').textContent=`${e.target.value.length} / 1200`;}else if(e.target.id==='search'){search=e.target.value;$('#approvalGrid').innerHTML=approvalGrid();}});
+ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.post)showPost(el.dataset.post);else if(el.dataset.filter){filter=el.dataset.filter;render();}else if(el.dataset.decision)setDecision(el.dataset.decision);else if(el.dataset.slide){slide=Math.max(0,Math.min(activePost.slides.length-1,slide+Number(el.dataset.slide)));postContent();}else if(el.dataset.summary)showSummary(el.dataset.summary);else if(el.dataset.move){const order=visibleFeed(posts(),orders[month]).map(p=>p.id);orders[month]=moveItem(order,el.dataset.move,Number(el.dataset.delta));write(ORDER,orders);render();}else if(el.id==='resetFeed'){delete orders[month];write(ORDER,orders);render();toast('Ordem por data restaurada.');}else if(el.id==='clearDecision'){const id=activePost.id;state[id]={status:'pending',comment:''};write(KEY,state);postContent();render();syncOneDecision(id);}else if(el.id==='copyCaption')copy(captionText(activePost));else if(el.hasAttribute('data-close'))closeDialog(el.closest('dialog'));});
+ document.addEventListener('input',e=>{if(e.target.id==='postComment'){const id=activePost.id;state[id]={...decisionFor(state,id),comment:e.target.value.slice(0,1200)};write(KEY,state);$('#commentCount').textContent=`${e.target.value.length} / 1200`;scheduleDecisionSync(id);}else if(e.target.id==='search'){search=e.target.value;$('#approvalGrid').innerHTML=approvalGrid();}});
  for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('close',render);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(dialog);}});}
 }
 function showAuth(message=''){
