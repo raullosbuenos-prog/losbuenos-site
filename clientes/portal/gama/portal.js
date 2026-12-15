@@ -179,7 +179,10 @@ async function boot(){
     hideAuth();
     return load();
   }
-  showAuth('');
+  const loginURL=new URL('../',location.href);
+  const section=location.hash.slice(1);
+  if(sections.some(([id])=>id===section))loginURL.searchParams.set('section',section);
+  location.replace(loginURL.href);
 }
 $('#authForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
