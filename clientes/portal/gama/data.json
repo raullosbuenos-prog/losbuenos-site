@@ -4,7 +4,7 @@
   "profile": "gama_contabil",
   "whatsapp": "5543999590640",
   "driveFolderId": "1NR1bkf4oUJU62FR6tkDsSI0uKQQZMY9o",
-  "updatedAt": "2026-12-14T23:10:50.140Z",
+  "updatedAt": "2026-12-15T22:07:15.285Z",
   "weeks": [
     {
       "id": "2026-12-semana-2",
@@ -99,7 +99,101 @@
           "editorialNote": ""
         }
       ]
+    },
+    {
+      "id": "2026-12-semana-3",
+      "label": "Semana 3",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "folderId": "1yzrFOsNxIuL0-X8jJJ3fTuvsZLAvgSxi",
+      "captionFileId": "1iUZm_OT8Mgctp1Q54DwevQWFEGQnbRnF",
+      "posts": [
+        {
+          "id": "gama-2026-12-15-nfe-abi",
+          "title": "Venda de imóvel na planta: nota e parcelas",
+          "date": "2026-12-15",
+          "type": "carousel",
+          "expectedSlides": 4,
+          "caption": "Vender a unidade e receber a parcela são etapas diferentes. O novo ato detalha como incorporadoras e loteadoras registram as duas na NF-e ABI. Vale testar com o fornecedor do sistema se o financeiro consegue ligar cada parcela paga à nota certa e identificar quem fará esse registro no fechamento. Se a operação tiver regra específica, confirme o procedimento antes de emitir.",
+          "cta": "Fale com a GAMA para revisar o fluxo entre contratos, recebimentos e emissão fiscal do seu empreendimento.",
+          "hashtags": "#GamaContabilidade #IncorporaçãoImobiliária #ReformaTributária #IBSeCBS",
+          "sources": [
+            "https://www.cgibs.gov.br/upload/arquivos/202612/14071000-ato-conjunto-rfb-cgibs-12-09-12-dou-958751507-0-1.pdf#page=82",
+            "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma"
+          ],
+          "slides": [
+            {
+              "id": "16xRSmtsQM1tOQPcDgjEPEycE3Z5l1Bdf",
+              "name": "Venda de imóvel na planta-1.png",
+              "alt": "Venda de imóvel na planta: nota e parcelas · arte 1",
+              "src": "./media/2026-12-semana-3/arte-01.png"
+            },
+            {
+              "id": "1jj9FQoZzyYlX4atemm9W7KJfFNUc8_Q2",
+              "name": "Pasta aberta, página virando-2.png",
+              "alt": "Venda de imóvel na planta: nota e parcelas · arte 2",
+              "src": "./media/2026-12-semana-3/arte-02.png"
+            },
+            {
+              "id": "1a-oIPW6rbS057yhSth6NHkYj8ghwKl0c",
+              "name": "Registro de pagamento com carimbo-3.png",
+              "alt": "Venda de imóvel na planta: nota e parcelas · arte 3",
+              "src": "./media/2026-12-semana-3/arte-03.png"
+            },
+            {
+              "id": "19Ua6j9SYQwgrcOukLN67OvgA2BKy5eWy",
+              "name": "Documento e recibo conectados-4.png",
+              "alt": "Venda de imóvel na planta: nota e parcelas · arte 4",
+              "src": "./media/2026-12-semana-3/arte-04.png"
+            }
+          ],
+          "notice": "",
+          "editorialNote": ""
+        },
+        {
+          "id": "gama-2026-12-17-pis-cofins-cbs",
+          "title": "Créditos de PIS/Cofins na transição para a CBS",
+          "date": "2026-12-17",
+          "type": "carousel",
+          "expectedSlides": 4,
+          "caption": "Se sua construtora ou incorporadora apura PIS/Cofins no regime não cumulativo, vale conferir o saldo registrado no fechamento de dezembro. A IN RFB nº 2.355/2026, publicada em 11/12, regulamentou o pedido para usar créditos elegíveis na CBS. O pedido não cria crédito novo nem reabre prazos.",
+          "cta": "Fale com a GAMA para conferir a escrituração e preparar o fechamento da transição para a CBS.",
+          "hashtags": "#GamaContabilidade #ReformaTributária #CBS #ConstruçãoCivil",
+          "sources": [
+            "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/receita-federal-regulamenta-a-utilizacao-de-saldos-credores-da-nao-cumulatividade-de-pis-pasep-e-de-cofins-para-compensacao-com-a-cbs"
+          ],
+          "slides": [
+            {
+              "id": "1YUPRtj171kxDT4sYBoKbkI30p-3c2Oc8",
+              "name": "Crédito de PIS_COFINS e a CBS-1.png",
+              "alt": "Créditos de PIS/Cofins na transição para a CBS · arte 1",
+              "src": "./media/2026-12-semana-3/arte-05.png"
+            },
+            {
+              "id": "1-PB0ylmCFReF8cKYFFpNELS7hS-UXzd8",
+              "name": "Quem pode usar até 31_12_2026-2.png",
+              "alt": "Créditos de PIS/Cofins na transição para a CBS · arte 2",
+              "src": "./media/2026-12-semana-3/arte-06.png"
+            },
+            {
+              "id": "1I_wHKtMRyCpvUZ2cP5bj95dqidGlqhej",
+              "name": "Do pedido à CBS-3.png",
+              "alt": "Créditos de PIS/Cofins na transição para a CBS · arte 3",
+              "src": "./media/2026-12-semana-3/arte-07.png"
+            },
+            {
+              "id": "1RnpwX36V84iT313POhbyynaIFZtdxB4C",
+              "name": "Conferência final do fechamento fiscal-4.png",
+              "alt": "Créditos de PIS/Cofins na transição para a CBS · arte 4",
+              "src": "./media/2026-12-semana-3/arte-08.png"
+            }
+          ],
+          "notice": "",
+          "editorialNote": "Versão B utilizada no portal. A Versão A permanece arquivada no Drive como alternativa."
+        }
+      ]
     }
   ],
-  "reviewUrl": "https://losbuenos.com.br/clientes/portal/gama/"
+  "reviewUrl": "https://losbuenos.com.br/clientes/portal/gama/",
+  "results": []
 }
