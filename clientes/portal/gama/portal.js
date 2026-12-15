@@ -93,7 +93,6 @@ function initEvents(){window.addEventListener('hashchange',navigate);window.addE
  for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('close',render);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(dialog);}});}
 }
 function showAuth(message=''){
-  if(!SYNC_ENDPOINT)return;
   const gate=$('#authGate');
   gate.hidden=false;
   document.body.classList.add('auth-locked');
@@ -117,8 +116,8 @@ async function validateAuth(){
 }
 async function boot(){
   if(!SYNC_ENDPOINT){
-    hideAuth();
-    return load();
+    showAuth('A autenticação está temporariamente indisponível. Tente novamente em instantes.');
+    return;
   }
   showAuth('Validando acesso…');
   if(await validateAuth()){
