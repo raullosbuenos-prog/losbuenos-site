@@ -1,6 +1,5 @@
-// URL pública do Google Apps Script Web App.
-// Temporariamente desativada enquanto a implantação do Apps Script é refeita.
+// Endpoint seguro via Cloudflare Worker.
 // Não coloque senhas ou tokens neste arquivo.
 window.GAMA_PORTAL_SYNC = {
-  endpoint: ""
+  endpoint: "https://3losbuenos-gama-api.raul-losbuenos.workers.dev/"
 };
