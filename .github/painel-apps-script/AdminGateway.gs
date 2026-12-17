@@ -9,7 +9,7 @@ function lbAdminEqual_(a, b) {
   return different === 0;
 }
 function lbAdminConfig_() {
-  const hash = props_().getProperty('LB_PANEL_PASSWORD_SHA256') || '';
+  const hash = PropertiesService.getScriptProperties().getProperty('LB_PANEL_PASSWORD_SHA256') || '';
   return /^[a-f0-9]{64}$/.test(hash) ? hash : '';
 }
 function lbAdminKey_(token) {
