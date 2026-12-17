@@ -12,7 +12,7 @@ function doGet() {
 
 function getPanelData() {
   const props = assertOwner_();
-  const workbook = SpreadsheetApp.openById(required_(props,'PANEL_SHEET_ID'));
+  const workbook = required_(props,'PANEL_SHEET_ID');
   const names = [...new Set(required_(props,'PANEL_APPROVAL_TABS').split(',').map(x=>x.trim()).filter(Boolean))];
   if (!names.length || names.length > 30) throw Error('Invalid approval tabs');
   const posts = names.flatMap(name=>approvalRows_(getRows_(workbook,name,19),name));
@@ -35,11 +35,14 @@ function required_(props,key) {
   if (!s) throw Error('Configuração ausente');
   return s;
 }
-function getRows_(wb,name,cols) {
-  const sheet=wb.getSheetByName(name);
-  if (!sheet || sheet.getLastRow()<1 || sheet.getMaxColumns()<cols || sheet.getLastRow()>10000)
-    throw Error('Fonte de dados inválida');
-  return sheet.getRange(1,1,sheet.getLastRow(),cols).getValues();
+function getRows_(spreadsheetId,name,cols) {
+  const tab = "'" + name.replace(/'/g, "''") + "'";
+  const range = tab + '!A1:' + String.fromCharCode(64+cols) + '10001';
+  const rows = Sheets.Spreadsheets.Values.get(spreadsheetId,range,{
+    valueRenderOption:'UNFORMATTED_VALUE',dateTimeRenderOption:'SERIAL_NUMBER'
+  }).values || [];
+  if (!rows.length || rows.length>10000) throw Error('Fonte de dados inválida');
+  return rows;
 }
 function clean_(s) {
   return String(s??'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ');
@@ -49,10 +52,14 @@ function headers_(row,expected) {
 }
 function date_(v,fmt) {
   if (v instanceof Date && Number.isFinite(v.getTime())) return Utilities.formatDate(v,PANEL_TZ,fmt);
+  if (typeof v==='number' && Number.isFinite(v) && v>=1 && v<=2958465) {
+    const d=new Date(Date.UTC(1899,11,30,12)+Math.floor(v)*86400000);
+    return Utilities.formatDate(d,PANEL_TZ,fmt);
+  }
   const x=String(v??'').trim();
   if(!x)return '';
   let iso=/^\d{4}-\d{2}-\d{2}$/.test(x)?x:'';
-  const pt=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x);if(pt)iso=pt[3]+'-'+pt[2]+'-'+pt[1];
+  const pt=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(x);if(pt)iso=pt[3]+'-'+(Number(pt[2])>12?pt[1]+'-'+pt[2]:pt[2]+'-'+pt[1]);
   const ts=iso?new Date(iso+'T12:00:00Z'):null;
   if(!ts||!Number.isFinite(ts.getTime())||ts.toISOString().slice(0,10)!==iso)return '';
   return Utilities.formatDate(ts,PANEL_TZ,fmt);
