@@ -1,43 +1,21 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#0b0b0c">
-<title>MetLife Legends | Portal LosBuenos</title>
-<link rel="stylesheet" href="portal.css?v=1">
-</head>
-<body>
-<a class="skip" href="#inicio">Ir para o conteúdo</a>
-<header class="top"><div class="wrap top-inner">
-  <a href="../" class="brand"><img src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos" width="107" height="40"><span>Espaço do cliente</span></a>
-  <span class="pill preview">Prévia do portal</span>
-</div></header>
-<main class="wrap" id="inicio" tabindex="-1">
-  <section class="hero" aria-labelledby="title">
-    <div class="hero-copy">
-      <p class="eyebrow">Acompanhamento do projeto</p>
-      <h1 id="title">MetLife Legends</h1>
-      <p class="lead">Planejamento, aprovações e resultados de João e Larissa no mesmo lugar.</p>
-      <div class="actions"><a class="btn primary" href="#resultados">Ver resultados</a><a class="btn" href="#planejamento">Ver planejamento</a></div>
-    </div>
-    <aside class="cycle" aria-label="Informações do projeto">
-      <span class="eyebrow">Ciclo editorial</span>
-      <strong>Dezembro 2026</strong>
-      <p>3 publicações por semana</p>
-      <div class="line"></div>
-      <span class="eyebrow">Relatório disponível</span>
-      <strong>Novembro 2026</strong>
-    </aside>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#101719"><title>MetLife Legends · Espaço do cliente | LosBuenos</title><link rel="stylesheet" href="../gama/portal.css?v=ochre1"><style>
+:root{--bg:#101719;--card:#172124;--ink:#f0f6f5;--muted:#a9bbbe;--line:#34484b;--accent:#70c4c8;--accent-soft:#173b41;--gold:#70c4c8}
+body{background:var(--bg)}.sidebar{background:#10191b}.client-initial,.nav-badge,.avatar{background:#17505b;color:#e5f9f8}.client small,.nav-item,.sidebar-bottom p{color:var(--muted)}.nav-item:hover{background:#17373e}.nav-item.active{background:#1b4147;color:#e9fbfb}.button.primary{background:#1b646e;border-color:#4699a1;color:#fff}.auth-bg-logo{transform:none;opacity:.11}.auth-gate{background:radial-gradient(ellipse at 55% 5%,#112d32,#080e0f 70%)}.auth-card input:focus{border-color:var(--accent)}.mlhero{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 100% 0%,#1d4248,#162023 62%)}.ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:15px}.ml-card,.section,.panel,.empty,.metric,.report{padding:18px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.ml-card h3{margin:.55rem 0}.ml-card p{white-space:pre-wrap;overflow-wrap:anywhere}.ml-card>button{margin-top:11px}.ml-sel{padding:10px;border-radius:8px}.ml-msg{min-height:1.5em;color:var(--muted)}.ml-tab{max-width:1300px}.ml-tab h2{margin-top:0}.tag-status{padding:3px 9px;border-radius:14px;font-size:12px;background:#29444a}.status-approved{background:#214b3a}.status-rejected{background:#66343b}.chart-row{display:grid;grid-template-columns:75px 1fr 80px;gap:10px;margin:8px 0}.track{background:#0e1517;align-self:center}.bar{height:8px;background:var(--accent)}.joao{width:91%}.larissa{width:81%}.pair,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.source,.report{margin:12px 0}.ml-field{display:block;width:100%;margin:8px 0 13px}.ml-link{text-decoration:underline;text-underline-offset:3px}.section[hidden]{display:none!important}
+</style></head><body>
+<div class="auth-gate" id="gate"><img class="auth-bg-logo" src="../../../assets/brand/logo-losbuenos.svg" alt="" aria-hidden="true"><form id="login" class="auth-card"><img class="auth-logo" src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"><p class="auth-eyebrow">METLIFE LEGENDS · ESPAÇO DO CLIENTE</p><h1>Olá Larissa e João</h1><p class="auth-copy">Entrem para acompanhar o calendário, revisar publicações e ver os resultados.</p><label for="usr">Usuário</label><input id="usr" name="username" autocomplete="username" maxlength="64" required><label for="pwd">Senha</label><input id="pwd" name="password" type="password" maxlength="160" autocomplete="current-password" required><button class="button primary auth-submit" type="submit">Entrar</button><p id="authmsg" class="auth-status" role="status"></p></form></div>
+<div id="portal" hidden><div id="backdrop" class="menu-backdrop" hidden></div><aside id="sidebar" class="sidebar"><a class="brand" href="../../../"><img src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"></a><div class="portal-label">ESPAÇO DO CLIENTE</div><div class="client"><span class="client-initial">M</span><div><strong>MetLife Legends</strong><small>Larissa e João</small></div></div><nav aria-label="Menu do cliente"><a class="nav-item" href="#inicio">Início</a><a class="nav-item" href="#aprovacoes">Aprovações</a><a class="nav-item" href="#calendario">Calendário</a><a class="nav-item" href="#planejamento">Planejamento</a><a class="nav-item" href="#resultados">Resultados</a><a class="nav-item" href="#biblioteca">Biblioteca</a></nav></aside>
+<div class="page"><header class="topbar"><button id="menu" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">☰</button><div class="breadcrumb">LOSBUENOS <span>/</span> METLIFE LEGENDS</div><button id="logout" class="button small" type="button">Sair</button></header><main id="main">
+<section class="ml-tab" id="inicio"><div class="hero mlhero"><div><p class="eyebrow">METLIFE LEGENDS</p><h1>Olá Larissa e João</h1><p>Acompanhem as próximas publicações, enviem seus comentários e vejam o que já foi aprovado.</p></div></div><div class="stats" id="stats"></div><a class="button primary" href="#aprovacoes">Ver aprovações</a></section>
+<section class="ml-tab" id="aprovacoes" hidden><h2>Aprovações</h2><p>Quando a LosBuenos liberar uma peça, ela aparece aqui. A decisão e o comentário são registrados na hora de salvar.</p><button id="refresh" class="button small" type="button">Atualizar</button><p class="ml-msg" id="notice" role="status"></p><div id="cards" class="ml-grid"></div></section>
+<section class="ml-tab" id="calendario" hidden><h2>Calendário editorial</h2><div id="cal" class="ml-grid"></div></section>
+  <section id="planejamento" class="ml-tab section" hidden aria-labelledby="plan-title">
+    <div class="section-head"><div><p class="eyebrow">Conteúdo e estratégia</p><h2 id="plan-title">Planejamento</h2></div></div>
+    <article class="panel">
+      <div><span class="pill">Dezembro 2026</span><h3>Plano editorial do mês</h3><p>Consulte a estratégia, as pautas e a direção dos conteúdos já reunidos no plano.</p></div>
+      <a class="btn" href="../../estrategias/metlife-legends/">Abrir plano de dezembro</a>
+    </article>
   </section>
-
-  <nav class="nav" aria-label="Seções do portal">
-    <a href="#resultados">Resultados</a><a href="#planejamento">Planejamento</a><a href="#aprovacoes">Aprovações</a><a href="#biblioteca">Biblioteca</a>
-  </nav>
-
-  <section id="resultados" class="section" aria-labelledby="results-title">
+  <section id="resultados" class="ml-tab section" hidden aria-labelledby="results-title">
     <div class="section-head"><div><p class="eyebrow">Desempenho orgânico</p><h2 id="results-title">Resultados</h2></div><span class="pill">Novembro 2026</span></div>
     <div class="metrics">
       <article class="metric"><span class="eyebrow">Visualizações em novembro</span><strong>206,5 mil</strong><p>Soma dos dois perfis. Não equivale a alcance único.</p></article>
@@ -59,26 +37,32 @@
     </details>
     <div class="source"><p>Fonte: relatório de desempenho orgânico já entregue, com dados do Instagram e da Meta Business Suite.</p><a class="btn" href="../../metlife-legends/relatorio/#dupla">Abrir relatório completo</a></div>
   </section>
-
-  <section id="planejamento" class="section" aria-labelledby="plan-title">
-    <div class="section-head"><div><p class="eyebrow">Conteúdo e estratégia</p><h2 id="plan-title">Planejamento</h2></div></div>
-    <article class="panel">
-      <div><span class="pill">Dezembro 2026</span><h3>Plano editorial do mês</h3><p>Consulte a estratégia, as pautas e a direção dos conteúdos já reunidos no plano.</p></div>
-      <a class="btn" href="../../estrategias/metlife-legends/">Abrir plano de dezembro</a>
-    </article>
-  </section>
-
-  <div class="bottom-grid">
-    <section id="aprovacoes" class="section" aria-labelledby="review-title">
-      <p class="eyebrow">Revisão de conteúdo</p><h2 id="review-title">Aprovações</h2>
-      <article class="empty"><span class="pill">Ainda não habilitado</span><h3>Fila de revisão</h3><p>Os materiais aparecerão aqui quando forem liberados para revisão. Esta prévia não registra aprovações nem pedidos de ajuste.</p></article>
-    </section>
-    <section id="biblioteca" class="section" aria-labelledby="library-title">
-      <p class="eyebrow">Arquivos de referência</p><h2 id="library-title">Biblioteca</h2>
-      <article class="empty"><span class="pill">Aguardando materiais</span><h3>Materiais do projeto</h3><p>Espaço reservado para peças, vídeos e documentos aprovados. Não há arquivos do Drive nesta prévia.</p></article>
-    </section>
-  </div>
-</main>
-<footer class="footer"><div class="wrap footer-inner"><span>LosBuenos × MetLife Legends</span><a href="../">Voltar ao espaço do cliente</a></div></footer>
-</body>
-</html>
+<section class="ml-tab" id="biblioteca" hidden><h2>Biblioteca</h2><p>Links de materiais liberados para o projeto.</p><div id="links" class="ml-grid"></div></section>
+</main><footer class="page-footer"><span>LosBuenos · MetLife Legends</span><span>Espaço do cliente</span></footer></div></div>
+<dialog id="detail" aria-labelledby="dtitle"><div class="dialog-top"><h2 id="dtitle">Publicação</h2><form method="dialog"><button class="close" aria-label="Fechar">✕</button></form></div><div id="dcontent" class="ml-card"></div><form id="save"><label for="decision">Decisão</label><select class="ml-field" id="decision"><option value="pending">Pendente</option><option value="approved">Aprovar</option><option value="changes">Pedir ajuste</option><option value="rejected">Não aprovar</option></select><label for="comment">Comentário</label><textarea rows="4" maxlength="1200" id="comment" class="ml-field"></textarea><button class="button primary" type="submit">Salvar decisão</button><p id="saved" role="status" class="ml-msg"></p></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),key='los.metlife.session.v1',endpoint='https://3losbuenos-gama-api.raul-losbuenos.workers.dev/';
+let token=sessionStorage.getItem(key)||'',posts=[],active='',epoch=0;
+const label={pending:'Pendente',approved:'Aprovado',changes:'Pediu ajuste',rejected:'Não aprovado'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?x.split('-').reverse().join('/'):'Sem data';
+const safe=x=>/^https:\/\/(drive|docs)\.google\.com\/[A-Za-z0-9_/?&=.%-]+$/.test(x||'')?x:'';
+async function api(action,data={}){const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},cache:'no-store',credentials:'omit',body:JSON.stringify({action,...data})});if(!r.ok)throw Error('network');return r.json()}
+function menu(on){$('sidebar').classList.toggle('open',on);$('backdrop').hidden=!on;$('menu').setAttribute('aria-expanded',String(on))}
+function nav(){const tabs=[...document.querySelectorAll('.ml-tab')],id=tabs.find(e=>e.id===location.hash.slice(1))?.id||'inicio';tabs.forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('.nav-item').forEach(e=>{const on=e.hash==='#'+id;e.classList.toggle('active',on);if(on)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});menu(false)}
+function clear(msg){epoch++;token='';sessionStorage.removeItem(key);posts=[];$('detail').close();$('portal').hidden=true;$('gate').hidden=false;$('authmsg').textContent=msg||'';$('dcontent').replaceChildren();render()}
+function render(){const ordered=[...posts].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));$('stats').innerHTML=Object.entries(label).map(([s,l])=>'<div class="stat"><b>'+posts.filter(x=>x.status===s).length+'</b><span>'+l+'</span></div>').join('');
+ $('cards').innerHTML=ordered.map(p=>'<article class="ml-card"><span class="tag-status status-'+(Object.hasOwn(label,p.status)?p.status:'pending')+'">'+esc(label[p.status]||label.pending)+'</span><h3>'+esc(p.title)+'</h3><p>'+day(p.date)+'</p><button class="button small" data-id="'+esc(p.id)+'">Revisar conteúdo</button></article>').join('')||'<p>Por enquanto, não há publicações liberadas para revisão.</p>';
+ $('cal').innerHTML=ordered.filter(x=>x.date).map(p=>'<article class="ml-card"><span class="eyebrow">'+day(p.date)+'</span><h3>'+esc(p.title)+'</h3><button class="button small" data-id="'+esc(p.id)+'">Abrir publicação</button></article>').join('')||'<p>Não há publicações com data confirmada.</p>';
+ $('links').innerHTML=ordered.filter(x=>safe(x.url)).map(p=>'<article class="ml-card"><h3>'+esc(p.title)+'</h3><a class="ml-link" href="'+esc(safe(p.url))+'" target="_blank" rel="noopener noreferrer">Abrir no Drive</a></article>').join('')||'<p>Os materiais aparecem aqui depois de liberados pela LosBuenos.</p>';
+}
+async function load(){const stamp=++epoch;const r=await api('mlLoad',{token});if(stamp!==epoch)return false;if(r.code==='unauthorized'){clear('Sessão encerrada. Entrem novamente.');return false}if(!r.ok||!Array.isArray(r.posts))throw Error('source');posts=r.posts;render();$('gate').hidden=true;$('portal').hidden=false;nav();return true}
+$('login').onsubmit=async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button');button.disabled=true;$('authmsg').textContent='Entrando…';try{const r=await api('mlLogin',{user:$('usr').value,password:$('pwd').value});if(!r.ok||!/^mlclient_[0-9a-f]{64}$/.test(r.token||'')){throw Error(r.code||'network')}token=r.token;sessionStorage.setItem(key,token);$('pwd').value='';await load()}catch(err){$('authmsg').textContent=err.message==='invalid'?'Usuário ou senha inválidos.':err.message==='retry'?'Aguardem alguns minutos e tentem de novo.':'Não foi possível carregar o portal. Tentem novamente.'}finally{button.disabled=false}};
+$('logout').onclick=()=>{const old=token;clear();api('mlLogout',{token:old}).catch(()=>{});$('usr').focus()};
+$('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;$('notice').textContent='Atualizando…';try{if(await load())$('notice').textContent='Atualizado.'}catch(_){$('notice').textContent='Não foi possível atualizar.'}finally{b.disabled=false}};
+$('menu').onclick=()=>menu($('menu').getAttribute('aria-expanded')!=='true');$('backdrop').onclick=()=>menu(false);window.addEventListener('hashchange',nav);
+document.addEventListener('click',e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;const p=posts.find(x=>x.id===id);if(!p)return;active=id;$('dtitle').textContent=p.title;$('dcontent').innerHTML='<p>'+day(p.date)+'</p><p style="white-space:pre-wrap">'+esc(p.caption)+'</p>'+(safe(p.url)?'<a class="ml-link" href="'+esc(safe(p.url))+'" target="_blank" rel="noopener noreferrer">Ver material no Drive</a>':'');$('decision').value=p.status||'pending';$('comment').value=p.comment||'';$('saved').textContent='';$('detail').showModal()});
+$('save').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button'),status=$('decision').value,comment=$('comment').value.trim();if(['changes','rejected'].includes(status)&&!comment){$('saved').textContent='Contem o motivo no comentário.';$('comment').focus();return}b.disabled=true;try{const r=await api('mlSave',{token,id:active,status,comment});if(r.code==='unauthorized'){clear('Sessão encerrada. Entrem novamente.');return}if(!r.ok)throw Error('save');$('saved').textContent='Decisão salva.';await load().catch(()=>{$('saved').textContent='Decisão salva. Atualizem a lista para conferir.'})}catch(_){$('saved').textContent='Não consegui salvar a decisão. Tentem novamente.'}finally{b.disabled=false}};
+if(token)load().catch(()=>clear('Não foi possível abrir a sessão. Entrem novamente.'));
+</script></body></html>
