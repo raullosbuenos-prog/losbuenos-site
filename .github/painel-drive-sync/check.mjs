@@ -12,7 +12,7 @@ const cap2=file('f3','Legenda.txt','text/plain','Outro\n\nOutra legenda.');
 const art2=file('f4','Outro.jpg','image/jpeg');
 const rootA='rootA_1234567890123', rootB='rootB_1234567890123';
 const makeRoot=(r,files)=>folder(r,'Cliente',[folder(r+'Y','2026',[folder(r+'M','12 - DEZ',[folder(r+'W','SEMANA - 3',[],files)])])]);
-const roots=new Map([[rootA,makeRoot(rootA,[img,cap])],[rootB,makeRoot(rootB,[art2,cap2])]]);
+const roots=new Map([[rootA,makeRoot(rootA,[img,cap])],[rootB,folder(rootB,'Cliente B',[folder(rootB+'M','12 - DEZ - 2026',[folder(rootB+'W','SEMANA - 3',[],[art2,cap2])])])]]);
 const config=[{id:'a',label:'A',folder:rootA},{id:'b',label:'B',folder:rootB}];
 const props={getProperty:k=>k==='SYNC_HMAC_KEY'?secret:k==='DRIVE_SYNC_CLIENTS'?JSON.stringify(config):null};
 const cache=new Map(), seen=[];
