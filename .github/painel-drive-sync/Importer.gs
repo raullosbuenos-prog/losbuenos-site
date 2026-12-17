@@ -127,15 +127,18 @@ function driveSyncFolderInfo_(f,depth,budget){
 function driveSyncWeeks_(root) {
   const monthNum=s=>/^(0?[1-9]|1[0-2])(?:\b|\s|-)/.exec(s);
   const weekNum=s=>/^semana\s+(\d{1,2})$/.exec(plain(s));
-  const years=driveSyncSome_(root.getFolders(),100).filter(x=>/^20\d\d$/.test(x.getName().trim())).sort((a,b)=>b.getName().localeCompare(a.getName())).slice(0,2);
+  const rootDirs=driveSyncSome_(root.getFolders(),100);
   const now=Utilities.formatDate(new Date(),'America/Sao_Paulo','yyyy-MM-dd').split('-').map(Number);
-  const picked=[];
-  for(const year of years)for(const m of driveSyncSome_(year.getFolders(),24)){
+  const years=rootDirs.filter(x=>/^20\d\d$/.test(x.getName().trim())).sort((a,b)=>b.getName().localeCompare(a.getName())).slice(0,2);
+  const months=rootDirs.map(m=>({m,year:Number(/(?:^|\D)(20\d\d)$/.exec(m.getName().trim())?.[1])})).filter(x=>x.year);
+  for(const year of years)for(const m of driveSyncSome_(year.getFolders(),24))months.push({m,year:Number(year.getName())});
+  const picked=[],seen=new Set();
+  for(const {m,year} of months){
     const mm=monthNum(m.getName().trim());if(!mm)continue;
-    const offset=(now[0]-Number(year.getName()))*12+now[1]-Number(mm[1]);if(offset<0||offset>1)continue;
+    const offset=(now[0]-year)*12+now[1]-Number(mm[1]);if(offset<0||offset>1)continue;
     for(const week of driveSyncSome_(m.getFolders(),50)){
-      const n=weekNum(week.getName());
-      if(n)picked.push({week,offset,n:Number(n[1])});
+      const n=weekNum(week.getName()),id=week.getId();
+      if(n&&!seen.has(id)){picked.push({week,offset,n:Number(n[1])});seen.add(id)}
     }
   }
   return picked.sort((a,b)=>a.offset-b.offset||b.n-a.n).slice(0,3).map(x=>x.week);
