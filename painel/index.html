@@ -23,13 +23,14 @@
 <details class="category"><summary>Propostas e orçamentos</summary><ul><li><a href="../ORCAMENTOS/GY-FOTOGRAFIA/">GY Fotografia</a></li><li><a href="../ORCAMENTOS/MMA/proposta.html">Associação MMA</a></li><li><a href="../ORCAMENTOS/MMA/briefing.html">MMA · Briefing</a></li><li><a href="../ORCAMENTOS/MMA/">MMA · Estudo</a></li><li><a href="../ORCAMENTOS/ESPARGIBRAS/">Espargibras</a></li><li><a href="../ORCAMENTOS/BIA-MESSES/">Bia Méssis / iCOMP</a></li><li><a href="../ORCAMENTOS/CAVEZZO/Los_Buenos_Proposta_Cavezzo.html">Cavezzo</a></li></ul></details>
 <details class="category"><summary>Ferramentas</summary><ul><li><a href="../diagnostico-losbuenos/">Diagnóstico LosBuenos</a></li></ul></details></div></dialog>
 <main><div class="top"><div><div class="eyebrow">01 / Área interna</div><h1>Meu painel</h1><p class="intro">Clientes, decisões e próximos passos em um só lugar.</p></div><span class="chip" id="mode"></span></div>
-<div class="sync"><button id="refresh" type="button" hidden>Atualizar agora</button><button id="logout" type="button" hidden>Sair</button><div id="syncState" role="status"></div></div>
+<div class="sync"><button id="refresh" type="button" hidden>Atualizar agora</button><button id="scanDrive" type="button" hidden>Buscar no Drive</button><button id="logout" type="button" hidden>Sair</button><div id="syncState" role="status"></div></div>
 <div id="gate" class="gate" hidden><form id="adminLogin"><div><strong>Entre no seu painel</strong><p>Use a senha da agência. Os atalhos continuam no Menu.</p></div><label for="panelPassword">Senha do painel</label><div class="loginRow"><input id="panelPassword" name="password" type="password" required maxlength="160" autocomplete="current-password"><button type="submit">Entrar</button></div><p id="loginError" role="alert" hidden></p></form></div>
 <section id="metrics" class="metrics" aria-label="Indicadores"></section>
 <div class="bar"><h2 id="sectionTitle" tabindex="-1">Aprovações</h2><div class="controls" id="controls"><select id="client" aria-label="Filtrar cliente"><option value="">Todos os clientes</option></select><button id="kanban" aria-pressed="true">Quadro</button><button id="calendar" aria-pressed="false">Calendário</button></div></div>
 <section id="content" aria-label="Itens do painel"></section>
 <p class="foot"><a href="../">Ir para o site LosBuenos</a></p>
 </main></div>
+<dialog id="drivePreview" aria-labelledby="driveTitle"><form method="dialog"><button class="close">Fechar</button></form><h2 id="driveTitle">Novos materiais no Drive</h2><p>Prévia interna. Esta busca não altera o portal dos clientes.</p><div id="driveResults" aria-live="polite"></div></dialog>
 <dialog id="details"><form method="dialog"><button class="close" aria-label="Fechar detalhes">Fechar</button></form><div id="detailBody"></div></dialog>
 
 <script>
@@ -63,7 +64,8 @@ const isPay=tab==='payments',items=data[tab];el('metrics').innerHTML=isPay?[stat
 el('content').innerHTML=items.length?'<div class="rows">'+items.map(x=>'<div class="row"><div><small>'+esc(x.client)+'</small><strong>'+esc(x.title)+'</strong></div><div><span class="tag">'+esc(x.status||'Sem status')+'</span>'+(isPay&&Number.isFinite(x.amount)?'<strong>'+money.format(x.amount)+'</strong>':'')+'</div><div><small>'+esc(x.next||'Sem próximo passo registrado')+'</small></div></div>').join('')+'</div>':empty(isPay?'Nenhum pagamento cadastrado na fonte.':'Nenhum andamento cadastrado na fonte.')}
 async function refresh(){
  const run=++requested,status=el('syncState'),gate=el('gate'),button=el('refresh'),logout=el('logout');
- gate.hidden=!!adminToken;logout.hidden=!adminToken;button.hidden=!adminToken;
+ gate.hidden=!!adminToken;logout.hidden=!adminToken;button.hidden=!adminToken;el('scanDrive').hidden=!adminToken;
+ if(!adminToken){el('driveResults').replaceChildren();if(el('drivePreview').open)el('drivePreview').close();}
  if(!adminToken){data=blank();ready=false;el('mode').textContent='Área interna';status.textContent='Entre para consultar a planilha.';fillClients();render();return}
  button.disabled=true;status.textContent='Consultando a planilha…';
  try{
@@ -109,6 +111,40 @@ searchMenu.addEventListener('input',()=>{
  }
  el('noLinks').hidden=!!count;
 });
+
+let scanSequence=0;
+el('scanDrive').onclick=async()=>{
+ const token=adminToken;if(!token)return;
+ const seq=++scanSequence, box=el('driveResults'), dialog=el('drivePreview'), button=el('scanDrive');
+ box.textContent='Buscando legendas e criativos…';
+ if(!dialog.open)dialog.showModal(); button.disabled=true;
+ const node=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e};
+ try{
+   const reply=await apiPost('lbAdminDrivePreview',{token});
+   if(seq!==scanSequence||token!==adminToken)return;
+   if(!reply?.ok){
+     box.textContent=reply?.code==='not_configured'?'O Drive ainda não está conectado a este painel.':reply?.code==='unauthorized'?'Sua sessão expirou. Entre novamente para usar a busca.':'Não consegui consultar o Drive agora. Nenhum portal foi alterado.';
+     return;
+   }
+   const clients=Array.isArray(reply.data?.clients)?reply.data.clients:[];
+   box.replaceChildren();
+   for(const client of clients){
+     const section=node('section','');
+     section.append(node('h3',client.label),node('p',client.checked+' pasta(s) editorial(is) consultada(s).'));
+     for(const p of client.candidates){
+       const detail=node('details',''), title=node('summary',p.title+' · '+p.state);
+       const caption=node('p',p.caption);caption.style.whiteSpace='pre-wrap';
+       detail.append(title,caption,node('p','Criativo: '+p.media.join(', ')));section.append(detail);
+     }
+     const problems={'choose-version':'Mais de uma versão. Escolha antes de liberar.','caption-title-mismatch':'O nome do criativo não bate com a legenda.','missing-or-ambiguous-media':'Criativo ausente ou ambíguo.','missing-caption':'Sem legenda.','ambiguous-bundle':'Não deu para parear legenda e criativo.','unpaired-draft':'Material incompleto.','week-not-read':'Não foi possível ler esta semana.','folder-not-read':'Não foi possível ler esta pasta.','no-editorial-weeks':'Nenhuma pasta de semana recente encontrada.'};
+     for(const issue of client.issues)section.append(node('p',(issue.context?issue.context+': ':'')+(problems[issue.reason]||'Item precisa de conferência.')));
+     if(!client.issues.length&&!client.candidates.length)section.append(node('p','Sem novos materiais reconhecidos.'));
+     box.append(section);
+   }
+   if(!clients.length)box.textContent='Nenhum cliente configurado.';
+ }catch(_){if(seq===scanSequence&&token===adminToken)box.textContent='Não consegui consultar o Drive agora. Nenhum portal foi alterado.';}
+ finally{if(seq===scanSequence)button.disabled=false;}
+};
 fillClients();render();refresh();
 </script>
 </body></html>
