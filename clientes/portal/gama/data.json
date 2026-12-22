@@ -35,7 +35,9 @@
             }
           ],
           "notice": "",
-          "editorialNote": ""
+          "editorialNote": "",
+          "approved": true,
+          "published": false
         },
         {
           "id": "gama-2026-12-8-nfse",
@@ -60,7 +62,9 @@
             }
           ],
           "notice": "Carrossel previsto com 4 lâminas. Apenas a capa está nesta pasta.",
-          "editorialNote": "O rascunho no Drive ainda menciona 7/12. A implantação foi corrigida para 8/12 nesta conversa; conferir a versão final das lâminas."
+          "editorialNote": "O rascunho no Drive ainda menciona 7/12. A implantação foi corrigida para 8/12 nesta conversa; conferir a versão final das lâminas.",
+          "approved": true,
+          "published": true
         },
         {
           "id": "gama-2026-12-9-esocial",
@@ -96,7 +100,9 @@
             }
           ],
           "notice": "Falta a capa deste carrossel. As 3 lâminas disponíveis estão na ordem de leitura. A data segue LEGENDAS.txt (09/12).",
-          "editorialNote": ""
+          "editorialNote": "",
+          "approved": true,
+          "published": true
         }
       ]
     },
@@ -148,7 +154,37 @@
             }
           ],
           "notice": "",
-          "editorialNote": ""
+          "editorialNote": "",
+          "approved": true,
+          "published": false
+        },
+        {
+          "id": "gama-2026-12-16-escala-atualizacao",
+          "title": "Escala 5×2 na obra: a transição já começou",
+          "date": "2026-12-16",
+          "type": "carousel",
+          "expectedSlides": 2,
+          "caption": "A data de mudar a jornada não é a mesma de informar a mudança. Revise agora as escalas do canteiro e o cadastro de cada vínculo. Para alterações de dezembro que exigem o evento S-2206, o prazo de envio continua sendo 15/01/2027. O FAQ oficial do eSocial detalha quando o envio é dispensado.",
+          "cta": "Fale com a GAMA para revisar a jornada e os registros da equipe antes de fechar a folha.",
+          "hashtags": "#GamaContabilidade #ConstruçãoCivil #eSocial #DepartamentoPessoal",
+          "sources": [],
+          "slides": [
+            {
+              "id": "escala-atualizacao-0",
+              "name": "escala-atualizacao-0.webp",
+              "alt": "Escala 5×2 na obra: a transição já começou · arte 1",
+              "src": "./media/2026-12-historico/escala-atualizacao-0.webp"
+            },
+            {
+              "id": "escala-atualizacao-1",
+              "name": "escala-atualizacao-1.webp",
+              "alt": "Escala 5×2 na obra: a transição já começou · arte 2",
+              "src": "./media/2026-12-historico/escala-atualizacao-1.webp"
+            }
+          ],
+          "approved": true,
+          "published": true,
+          "editorialNote": "Histórico • Data da pauta e legenda do material da agência."
         },
         {
           "id": "gama-2026-12-17-pis-cofins-cbs",
@@ -189,7 +225,61 @@
             }
           ],
           "notice": "",
-          "editorialNote": "Versão B utilizada no portal. A Versão A permanece arquivada no Drive como alternativa."
+          "editorialNote": "Versão B utilizada no portal. A Versão A permanece arquivada no Drive como alternativa.",
+          "approved": true,
+          "published": true
+        },
+        {
+          "id": "gama-2026-12-19-adiamento",
+          "title": "Reforma tributária: a cobrança pode ficar para março?",
+          "date": "2026-12-19",
+          "type": "card",
+          "expectedSlides": 1,
+          "caption": "🚨 Reforma Tributária pode ter cobrança adiada para março de 2027.\n\nUm possível acordo no STF pode postergar o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo para 1º de março de 2027.\n\nCaso seja homologado, estão previstas as seguintes mudanças:\n\n▪️ Manutenção do regime tributário atual durante janeiro e fevereiro;\n▪️ Adiamento excepcional de dois meses;\n▪️ Preservação das demais etapas da transição;\n▪️ Prioridade à orientação e à regularização dos contribuintes durante 2027.\n\n⚠️ Mas atenção! O adiamento ainda não está confirmado.\n\nAté que haja uma decisão oficial, o planejamento da sua empresa deve considerar 1º de janeiro de 2027.\n\nPara construtoras e incorporadoras, é fundamental manter a revisão dos contratos, dos sistemas fiscais e do fluxo de caixa.\n\nA GAMA acompanha os próximos desdobramentos para orientar sua empresa com segurança.",
+          "cta": "📲 Fale conosco e prepare seu negócio para a transição tributária.",
+          "hashtags": "#GamaContabilidade #ReformaTributária #ConstruçãoCivil #IBS #CBS",
+          "sources": [],
+          "slides": [
+            {
+              "id": "adiamento-0",
+              "name": "adiamento-0.webp",
+              "alt": "Reforma tributária: a cobrança pode ficar para março? · arte 1",
+              "src": "./media/2026-12-historico/adiamento-0.webp"
+            }
+          ],
+          "approved": true,
+          "published": true,
+          "editorialNote": "Histórico • Data da pauta e legenda do material da agência. Atualização em 21/12 no post sobre o acordo no STF."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-semana-4",
+      "label": "Semana 4",
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "posts": [
+        {
+          "id": "gama-2026-12-21-acordo-stf",
+          "title": "Acordo no STF adia a cobrança para 1º de março de 2027",
+          "date": "2026-12-21",
+          "type": "card",
+          "expectedSlides": 1,
+          "caption": "🚨 Agora é oficial! A cobrança dos novos tributos foi adiada para 1º de março de 2027.\n\nNesta segunda-feira (21), o ministro Dias Toffoli homologou o acordo que posterga a cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo.\n\nDurante janeiro e fevereiro, permanece o regime tributário vigente em 2026.\n\nA decisão tem efeito imediato, ainda sujeito ao referendo do plenário do STF. O adiamento é excepcional e improrrogável.\n\nPara construtoras e incorporadoras, esses dois meses adicionais representam uma oportunidade para revisar contratos, sistemas fiscais e planejamento financeiro.\n\nO prazo mudou. A necessidade de preparação continua.",
+          "cta": "Conte com a GAMA para conduzir essa transição com segurança.",
+          "hashtags": "#GamaContabilidade #ReformaTributária #ConstruçãoCivil #IBS #CBS",
+          "sources": [],
+          "slides": [
+            {
+              "id": "acordo-stf-0",
+              "name": "acordo-stf-0.webp",
+              "alt": "Acordo no STF adia a cobrança para 1º de março de 2027 · arte 1",
+              "src": "./media/2026-12-historico/acordo-stf-0.webp"
+            }
+          ],
+          "approved": true,
+          "published": true,
+          "editorialNote": "Histórico • Data da pauta e legenda do material da agência."
         }
       ]
     }
