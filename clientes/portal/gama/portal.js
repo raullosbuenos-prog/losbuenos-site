@@ -75,7 +75,7 @@ async function apiPost(payload){
 function authToken(){return sessionStorage.getItem(AUTH_TOKEN_KEY)||'';}
 function setAuthToken(token){token?sessionStorage.setItem(AUTH_TOKEN_KEY,token):sessionStorage.removeItem(AUTH_TOKEN_KEY);}
 async function syncOneDecision(id,{quiet=false}={}){
-  if(!SYNC_ENDPOINT)return;
+  if(!SYNC_ENDPOINT||data.weeks.some(w=>w.posts.some(p=>p.id===id&&p.published)))return;
   const token=authToken();
   if(!token){if(!quiet)toast('Sessão expirada. Entre novamente para sincronizar.');return;}
   const decision=decisionFor(state,id);
@@ -168,11 +168,33 @@ function hideAuth(){
   if(gate)gate.hidden=true;
   document.body.classList.remove('auth-locked');
 }
+let publishedIds,checkingPublication=false;
+function applyPublications(ids){
+ if(!Array.isArray(ids))return false;
+ const current=new Set(ids);
+ let changed=false;
+ for(const p of data.weeks.flatMap(w=>w.posts)){
+  if(Boolean(p.published)!==current.has(p.id)){p.published=current.has(p.id);changed=true;}
+ }
+ return changed;
+}
+async function checkPublications(){
+ const token=authToken();
+ if(checkingPublication||!token||document.hidden||!data?.weeks)return;
+ checkingPublication=true;
+ try{
+  const result=await apiPost({action:'validateSession',token,includePublished:true});
+  if(token===authToken()&&applyPublications(result.publishedIds)){
+   applyHistory();render();
+   if($('#postDialog').open)postContent();
+  }
+ }catch{}finally{checkingPublication=false;}
+}
 async function validateAuth(){
   const token=authToken();
   if(!token)return false;
   try{
-    await apiPost({action:'validateSession',token});
+    publishedIds=(await apiPost({action:'validateSession',token,includePublished:true})).publishedIds;
     return true;
   }catch{
     setAuthToken('');
@@ -216,7 +238,10 @@ $('#authForm')?.addEventListener('submit',async e=>{
   }
 });
 
-async function load(){try{const res=await fetch(new URL('./data.json',location.href),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());applyHistory();const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();migrateLocalDecisionsOnce();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página. Se o problema persistir, fale com a LosBuenos.</p></section>';}}
+async function load(){try{const res=await fetch(new URL('./data.json',location.href),{cache:'no-store'});if(!res.ok)throw Error('Dados indisponíveis');data=validateData(await res.json());applyPublications(publishedIds);applyHistory();
+document.addEventListener('visibilitychange',checkPublications);
+setInterval(checkPublications,60000);
+if(!publishedIds)checkPublications();const months=[...new Set(data.weeks.map(w=>w.start.slice(0,7)))].sort().reverse();month=months[0]||'';$('#scope').innerHTML=months.map(m=>`<option value="${m}">${new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T12:00:00Z'))}</option>`).join('');initEvents();navigate();migrateLocalDecisionsOnce();}catch{$('#view').innerHTML='<section class="empty"><h2>Não foi possível carregar o espaço.</h2><p>Tente atualizar a página. Se o problema persistir, fale com a LosBuenos.</p></section>';}}
 boot();
 
 // Reuse the LosBuenos homepage effect only for precise pointers and full motion.
