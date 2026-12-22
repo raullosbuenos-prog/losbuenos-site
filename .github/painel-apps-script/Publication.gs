@@ -2,24 +2,22 @@
 function doPost(e) {
   let body;
   try { body=JSON.parse(e.postData.contents); } catch (_) { return portalDoPost_(e); }
-  const json=x=>ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON);
-  if(body?.action==='lbAdminPublish'){
+  if(body && body.action==='lbAdminPublish'){
     try {
-      if(!lbAdminSession_(body.token)) return json({ok:false});
-      return json(lbPublish_(body.id));
-    } catch (_) { return json({ok:false}); }
+      if(!lbAdminSession_(body.token)) return json_({ok:false});
+      return json_(lbPublish_(body.id));
+    } catch (_) { return json_({ok:false}); }
   }
-  const response=portalDoPost_(e);
-  if(body?.action==='validateSession' && body.token && body.includePublished===true){
+  if(body && body.action==='validateSession' && body.token && body.includePublished===true){
     try {
-      const result=JSON.parse(response.getContent());
+      const result=validateSession_(body);
       if(result.ok===true){
         result.publishedIds=lbPublicationRows_().filter(r=>/^sim$/i.test(r[7].trim()) && /^(publicad[oa]|postad[oa]|sim)$/i.test(r[18].trim())).map(r=>r[0].trim()).filter(Boolean);
-        return json(result);
+        return json_(result);
       }
     } catch (_) {}
   }
-  return response;
+  return portalDoPost_(e);
 }
 function lbPublicationRows_(){
   const sheet=SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
