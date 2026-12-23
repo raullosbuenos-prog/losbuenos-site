@@ -70,5 +70,6 @@ function lbAdminRead_() {
     seen.add(id);
     return {id:SHEET_NAME+'::'+id,client:SHEET_NAME,title:String(r[3]||id),date:fmt(r[1],'yyyy-MM-dd'),status:status[key],comment:String(r[16]||'').slice(0,1200),decidedAt:fmt(r[17],'dd/MM/yyyy'),publication:String(r[18]||'')};
   });
-  return {checkedAt:new Date().toISOString(),posts,pipeline:[],payments:[]};
+  let metlife=[]; try { metlife=mlAdminPosts_(); } catch (_) {}
+  return {checkedAt:new Date().toISOString(),posts:posts.concat(metlife),pipeline:[],payments:[]};
 }

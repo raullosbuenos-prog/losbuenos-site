@@ -19,8 +19,8 @@ function doPost(e) {
   }
   return portalDoPost_(e);
 }
-function lbPublicationRows_(){
-  const sheet=SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+function lbPublicationRows_(name=SHEET_NAME){
+  const sheet=SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(name);
   const rows=sheet.getRange(1,1,sheet.getLastRow(),19).getDisplayValues();
   const h=rows.shift();
   if(h[0]!=='ID do post'||h[7]!=='Liberar no portal'||h[15]!=='Decisão do cliente'||h[18]!=='Situação da publicação') throw Error('Cabeçalho alterado');
@@ -30,11 +30,12 @@ function lbPublish_(id){
   const lock=LockService.getScriptLock();
   if(!lock.tryLock(5000))return {ok:false};
   try {
-    const matches=lbPublicationRows_().map((r,i)=>({r,n:i+2})).filter(x=>x.r[0].trim() && SHEET_NAME+'::'+x.r[0].trim()===id);
+    const name=String(id).startsWith(ML_CLIENT+'::')?ML_CLIENT:SHEET_NAME;
+    const matches=lbPublicationRows_(name).map((r,i)=>({r,n:i+2})).filter(x=>x.r[0].trim() && name+'::'+x.r[0].trim()===id);
     if(matches.length!==1)return {ok:false};
     const {r,n}=matches[0];
     if(!/^aprovado$/i.test(r[15].trim())||!/^sim$/i.test(r[7].trim()))return {ok:false};
-    const sheet=SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+    const sheet=SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(name);
     const cell=sheet.getRange(n,19);
     if(!/^Publicado$/i.test(r[18].trim())){
       if(cell.getFormula() || sheet.getRange(n,1).getDisplayValue()!==r[0] || cell.getDisplayValue()!==r[18])return {ok:false};

@@ -1,12 +1,26 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#101719"><title>MetLife Legends · Espaço do cliente | LosBuenos</title><link rel="stylesheet" href="../gama/portal.css?v=ochre1"><style>
 :root{--bg:#101719;--card:#172124;--ink:#f0f6f5;--muted:#a9bbbe;--line:#34484b;--accent:#70c4c8;--accent-soft:#173b41;--gold:#70c4c8}
 body{background:var(--bg)}.sidebar{background:#10191b}.client-initial,.nav-badge,.avatar{background:#17505b;color:#e5f9f8}.client small,.nav-item,.sidebar-bottom p{color:var(--muted)}.nav-item:hover{background:#17373e}.nav-item.active{background:#1b4147;color:#e9fbfb}.button.primary{background:#1b646e;border-color:#4699a1;color:#fff}.auth-bg-logo{transform:none;opacity:.11}.auth-gate{background:radial-gradient(ellipse at 55% 5%,#112d32,#080e0f 70%)}.auth-card input:focus{border-color:var(--accent)}.mlhero{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 100% 0%,#1d4248,#162023 62%)}.ml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:15px}.ml-card,.section,.panel,.empty,.metric,.report{padding:18px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.ml-card h3{margin:.55rem 0}.ml-card p{white-space:pre-wrap;overflow-wrap:anywhere}.ml-card>button{margin-top:11px}.ml-sel{padding:10px;border-radius:8px}.ml-msg{min-height:1.5em;color:var(--muted)}.ml-tab{max-width:1300px}.ml-tab h2{margin-top:0}.tag-status{padding:3px 9px;border-radius:14px;font-size:12px;background:#29444a}.status-approved{background:#214b3a}.status-rejected{background:#66343b}.chart-row{display:grid;grid-template-columns:75px 1fr 80px;gap:10px;margin:8px 0}.track{background:#0e1517;align-self:center}.bar{height:8px;background:var(--accent)}.joao{width:91%}.larissa{width:81%}.pair,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.source,.report{margin:12px 0}.ml-field{display:block;width:100%;margin:8px 0 13px}.ml-link{text-decoration:underline;text-underline-offset:3px}.section[hidden]{display:none!important}
+</style><style>
+#cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:940px}
+.ml-review{display:flex;flex-direction:column;align-items:start;gap:9px}
+.ml-review h3,.ml-review p{margin:0}.ml-review .ml-art{width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin:0 auto 6px}
+.ml-art img,.ml-big{display:block;width:100%;height:auto;object-fit:contain;border-radius:8px}
+.ml-review .ml-art img{aspect-ratio:3/4;background:#101719}
+.ml-review .button{margin-top:auto}.ml-review p{color:var(--muted);padding-bottom:7px}
+.ml-copy{white-space:pre-wrap;line-height:1.52;overflow-wrap:anywhere}
+.ml-review-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:24px;align-items:start}
+.ml-review-grid>div{min-width:0}.ml-review-grid .ml-card{padding:0;border:0}
+#detail{max-width:980px}#detail .ml-field{background:#101719;color:var(--ink);padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.ml-note{color:var(--accent);margin:0 0 14px}.status-changes{background:#784627}.status-published{background:#164564}
+#stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+@media(max-width:720px){.ml-review-grid{grid-template-columns:1fr;gap:16px}#detail{padding:16px}#cards{grid-template-columns:1fr}}
 </style></head><body>
 <div class="auth-gate" id="gate"><div class="auth-card"><img class="auth-logo" src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"><p class="auth-eyebrow">METLIFE LEGENDS · ESPAÇO DO CLIENTE</p><h1>Olá Larissa e João</h1><p class="auth-copy" id="authmsg" role="status">Conferindo o acesso ao portal…</p><a class="button primary auth-submit" href="../">Ir para o login LosBuenos</a></div></div>
 <div id="portal" hidden><div id="backdrop" class="menu-backdrop" hidden></div><aside id="sidebar" class="sidebar"><a class="brand" href="../../../"><img src="../../../assets/brand/logo-losbuenos.svg" alt="LosBuenos"></a><div class="portal-label">ESPAÇO DO CLIENTE</div><div class="client"><span class="client-initial">M</span><div><strong>MetLife Legends</strong><small>Larissa e João</small></div></div><nav aria-label="Menu do cliente"><a class="nav-item" href="#inicio">Início</a><a class="nav-item" href="#aprovacoes">Aprovações</a><a class="nav-item" href="#calendario">Calendário</a><a class="nav-item" href="#planejamento">Planejamento</a><a class="nav-item" href="#resultados">Resultados</a><a class="nav-item" href="#biblioteca">Biblioteca</a></nav></aside>
 <div class="page"><header class="topbar"><button id="menu" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">☰</button><div class="breadcrumb">LOSBUENOS <span>/</span> METLIFE LEGENDS</div><button id="logout" class="button small" type="button">Sair</button></header><main id="main">
 <section class="ml-tab" id="inicio"><div class="hero mlhero"><div><p class="eyebrow">METLIFE LEGENDS</p><h1>Olá Larissa e João</h1><p>Acompanhem as próximas publicações, enviem seus comentários e vejam o que já foi aprovado.</p></div></div><div class="stats" id="stats"></div><a class="button primary" href="#aprovacoes">Ver aprovações</a></section>
-<section class="ml-tab" id="aprovacoes" hidden><h2>Aprovações</h2><p>Quando a LosBuenos liberar uma peça, ela aparece aqui. A decisão e o comentário são registrados na hora de salvar.</p><button id="refresh" class="button small" type="button">Atualizar</button><p class="ml-msg" id="notice" role="status"></p><div id="cards" class="ml-grid"></div></section>
+<section class="ml-tab" id="aprovacoes" hidden><h2>Aprovações</h2><p id="intro"></p><button id="refresh" class="button small" type="button">Atualizar</button><p class="ml-msg" id="notice" role="status"></p><div id="cards" class="ml-grid"></div></section>
 <section class="ml-tab" id="calendario" hidden><h2>Calendário editorial</h2><div id="cal" class="ml-grid"></div></section>
   <section id="planejamento" class="ml-tab section" hidden aria-labelledby="plan-title">
     <div class="section-head"><div><p class="eyebrow">Conteúdo e estratégia</p><h2 id="plan-title">Planejamento</h2></div></div>
@@ -39,12 +53,12 @@ body{background:var(--bg)}.sidebar{background:#10191b}.client-initial,.nav-badge
   </section>
 <section class="ml-tab" id="biblioteca" hidden><h2>Biblioteca</h2><p>Links de materiais liberados para o projeto.</p><div id="links" class="ml-grid"></div></section>
 </main><footer class="page-footer"><span>LosBuenos · MetLife Legends</span><span>Espaço do cliente</span></footer></div></div>
-<dialog id="detail" aria-labelledby="dtitle"><div class="dialog-top"><h2 id="dtitle">Publicação</h2><form method="dialog"><button class="close" aria-label="Fechar">✕</button></form></div><div id="dcontent" class="ml-card"></div><form id="save"><label for="decision">Decisão</label><select class="ml-field" id="decision"><option value="pending">Pendente</option><option value="approved">Aprovar</option><option value="changes">Pedir ajuste</option><option value="rejected">Não aprovar</option></select><label for="comment">Comentário</label><textarea rows="4" maxlength="1200" id="comment" class="ml-field"></textarea><button class="button primary" type="submit">Salvar decisão</button><p id="saved" role="status" class="ml-msg"></p></form></dialog>
+<dialog id="detail" aria-labelledby="dtitle"><div class="dialog-top"><h2 id="dtitle">Publicação</h2><form method="dialog"><button class="close" aria-label="Fechar">✕</button></form></div><div class="ml-review-grid" id="dgrid"><img id="dimage" class="ml-big" alt="" hidden><div><div id="dcontent" class="ml-card"></div><form id="save"><label for="decision">Decisão</label><select class="ml-field" id="decision"><option value="pending">Pendente</option><option value="approved">Aprovar</option><option value="changes">Pedir ajuste</option><option value="rejected">Não aprovar</option></select><label for="comment">Comentário</label><textarea rows="4" maxlength="1200" id="comment" class="ml-field"></textarea><button class="button primary" type="submit">Salvar decisão</button><p id="saved" role="status" class="ml-msg"></p></form></div></div></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),key='los.metlife.session.v1',endpoint='https://3losbuenos-gama-api.raul-losbuenos.workers.dev/';
 let token=sessionStorage.getItem(key)||'',posts=[],active='',epoch=0;
-const label={pending:'Pendente',approved:'Aprovado',changes:'Pediu ajuste',rejected:'Não aprovado'};
+const label={pending:'Pendente',approved:'Aprovado',changes:'Pediu ajuste',rejected:'Não aprovado',published:'Publicado'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?x.split('-').reverse().join('/'):'Sem data';
 const safe=x=>/^https:\/\/(drive|docs)\.google\.com\/[A-Za-z0-9_/?&=.%-]+$/.test(x||'')?x:'';
@@ -52,17 +66,40 @@ async function api(action,data={}){const r=await fetch(endpoint,{method:'POST',h
 function menu(on){$('sidebar').classList.toggle('open',on);$('backdrop').hidden=!on;$('menu').setAttribute('aria-expanded',String(on))}
 function nav(){const tabs=[...document.querySelectorAll('.ml-tab')],id=tabs.find(e=>e.id===location.hash.slice(1))?.id||'inicio';tabs.forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('.nav-item').forEach(e=>{const on=e.hash==='#'+id;e.classList.toggle('active',on);if(on)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});menu(false)}
 function goLogin(){const dest=new URL('../',location.href);const section=location.hash.slice(1);if(['inicio','aprovacoes','calendario','planejamento','resultados','biblioteca'].includes(section))dest.searchParams.set('section',section);location.replace(dest.href)}
-function clear(){epoch++;token='';sessionStorage.removeItem(key);posts=[];$('detail').close();$('portal').hidden=true;$('gate').hidden=false;$('dcontent').replaceChildren();render();goLogin()}
-function render(){const ordered=[...posts].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));$('stats').innerHTML=Object.entries(label).map(([s,l])=>'<div class="stat"><b>'+posts.filter(x=>x.status===s).length+'</b><span>'+l+'</span></div>').join('');
- $('cards').innerHTML=ordered.map(p=>'<article class="ml-card"><span class="tag-status status-'+(Object.hasOwn(label,p.status)?p.status:'pending')+'">'+esc(label[p.status]||label.pending)+'</span><h3>'+esc(p.title)+'</h3><p>'+day(p.date)+'</p><button class="button small" data-id="'+esc(p.id)+'">Revisar conteúdo</button></article>').join('')||'<p>Por enquanto, não há publicações liberadas para revisão.</p>';
- $('cal').innerHTML=ordered.filter(x=>x.date).map(p=>'<article class="ml-card"><span class="eyebrow">'+day(p.date)+'</span><h3>'+esc(p.title)+'</h3><button class="button small" data-id="'+esc(p.id)+'">Abrir publicação</button></article>').join('')||'<p>Não há publicações com data confirmada.</p>';
- $('links').innerHTML=ordered.filter(x=>safe(x.url)).map(p=>'<article class="ml-card"><h3>'+esc(p.title)+'</h3><a class="ml-link" href="'+esc(safe(p.url))+'" target="_blank" rel="noopener noreferrer">Abrir no Drive</a></article>').join('')||'<p>Os materiais aparecem aqui depois de liberados pela LosBuenos.</p>';
+function clear(){epoch++;token='';sessionStorage.removeItem(key);posts=[];$('detail').close();$('portal').hidden=true;$('gate').hidden=false;$('dcontent').replaceChildren();$('dimage').removeAttribute('src');$('comment').value='';render();goLogin()}
+const isPublished=p=>/^(publicad[oa]|postad[oa]|sim)$/i.test(p.publication||'');
+const state=p=>isPublished(p)?'published':Object.hasOwn(label,p.status)?p.status:'pending';
+const art=p=>typeof p.preview==='string'&&/^UklG[A-Za-z0-9+/]+=*$/.test(p.preview)?'data:image/webp;base64,'+p.preview:'';
+const reviewButton=(p,txt)=>'<button type="button" class="button small" data-id="'+esc(p.id)+'">'+txt+'</button>';
+function render(){
+ const ordered=[...posts].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+ $('stats').innerHTML=Object.entries(label).map(([s,l])=>'<div class="stat"><b>'+posts.filter(p=>state(p)===s).length+'</b><span>'+l+'</span></div>').join('');
+ const queue=ordered.filter(p=>!isPublished(p));
+ const note=queue[0]?.notice;
+ $('intro').textContent=note&&queue.every(p=>p.notice===note)?note:'Abram cada proposta para conferir a arte e a legenda e salvar a decisão.';
+ $('cards').innerHTML=queue.map(p=>'<article class="ml-card ml-review">'+
+ (art(p)?'<button class="ml-art" type="button" data-id="'+esc(p.id)+'" aria-label="Ampliar '+esc(p.title)+'"><img src="'+art(p)+'" alt="'+esc(p.title)+'"></button>':'')+
+ '<span class="tag-status status-'+state(p)+'">'+esc(label[state(p)])+'</span><h3>'+esc(p.title)+'</h3><p>'+day(p.date)+'</p>'+reviewButton(p,'Revisar conteúdo')+'</article>').join('')||'<p>Não há publicações para revisão.</p>';
+ $('cal').innerHTML=ordered.filter(p=>p.date).map(p=>'<article class="ml-card"><span class="eyebrow">'+day(p.date)+'</span><h3>'+esc(p.title)+'</h3><p>'+label[state(p)]+'</p>'+reviewButton(p,'Abrir publicação')+'</article>').join('')||'<p>Não há publicações com data prevista.</p>';
+ $('links').innerHTML=ordered.map(p=>'<article class="ml-card"><span class="tag-status status-'+state(p)+'">'+label[state(p)]+'</span><h3>'+esc(p.title)+'</h3>'+reviewButton(p,'Ver material')+'</article>').join('')||'<p>Os materiais aparecem aqui depois de liberados pela LosBuenos.</p>';
 }
 async function load(){const stamp=++epoch;const r=await api('mlLoad',{token});if(stamp!==epoch)return false;if(r.code==='unauthorized'){clear('Sessão encerrada. Entrem novamente.');return false}if(!r.ok||!Array.isArray(r.posts))throw Error('source');posts=r.posts;render();$('gate').hidden=true;$('portal').hidden=false;nav();return true}
 $('logout').onclick=()=>{const old=token;api('mlLogout',{token:old}).catch(()=>{});clear()};
 $('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;$('notice').textContent='Atualizando…';try{if(await load())$('notice').textContent='Atualizado.'}catch(_){$('notice').textContent='Não foi possível atualizar.'}finally{b.disabled=false}};
 $('menu').onclick=()=>menu($('menu').getAttribute('aria-expanded')!=='true');$('backdrop').onclick=()=>menu(false);window.addEventListener('hashchange',nav);
-document.addEventListener('click',e=>{const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;const p=posts.find(x=>x.id===id);if(!p)return;active=id;$('dtitle').textContent=p.title;$('dcontent').innerHTML='<p>'+day(p.date)+'</p><p style="white-space:pre-wrap">'+esc(p.caption)+'</p>'+(safe(p.url)?'<a class="ml-link" href="'+esc(safe(p.url))+'" target="_blank" rel="noopener noreferrer">Ver material no Drive</a>':'');$('decision').value=p.status||'pending';$('comment').value=p.comment||'';$('saved').textContent='';$('detail').showModal()});
-$('save').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button'),status=$('decision').value,comment=$('comment').value.trim();if(['changes','rejected'].includes(status)&&!comment){$('saved').textContent='Contem o motivo no comentário.';$('comment').focus();return}b.disabled=true;try{const r=await api('mlSave',{token,id:active,status,comment});if(r.code==='unauthorized'){clear('Sessão encerrada. Entrem novamente.');return}if(!r.ok)throw Error('save');$('saved').textContent='Decisão salva.';await load().catch(()=>{$('saved').textContent='Decisão salva. Atualizem a lista para conferir.'})}catch(_){$('saved').textContent='Não consegui salvar a decisão. Tentem novamente.'}finally{b.disabled=false}};
+document.addEventListener('click',e=>{
+ const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;
+ const p=posts.find(x=>x.id===id);if(!p)return;
+ active=id;$('dtitle').textContent=p.title;
+ const img=$('dimage'),src=art(p);img.hidden=!src;
+ if(src){img.src=src;img.alt=p.title}else img.removeAttribute('src');
+ $('dgrid').style.gridTemplateColumns=src?'':'1fr';
+ $('dcontent').innerHTML='<span class="tag-status status-'+state(p)+'">'+label[state(p)]+'</span><p>Data prevista: '+day(p.date)+'</p>'+(p.notice?'<p class="ml-note">'+esc(p.notice)+'</p>':'')+
+ (!src&&safe(p.url)?'<a class="ml-link" href="'+esc(safe(p.url))+'" target="_blank" rel="noopener noreferrer">Ver material no Drive</a>':'')+
+ '<h3>Legenda</h3><p class="ml-copy">'+esc(p.caption)+'</p>';
+ $('save').hidden=isPublished(p);$('decision').value=p.status||'pending';$('comment').value=p.comment||'';$('saved').textContent='';$('detail').showModal();$('detail').scrollTop=0;
+});
+$('save').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button'),status=$('decision').value,comment=$('comment').value.trim();if(['changes','rejected'].includes(status)&&!comment){$('saved').textContent='Contem o motivo no comentário.';$('comment').focus();return}b.disabled=true;try{const r=await api('mlSave',{token,id:active,status,comment});if(r.code==='unauthorized'){clear('Sessão encerrada. Entrem novamente.');return}if(r.code==='locked'){$('saved').textContent='O conteúdo mudou. Fechem e atualizem a lista.';return}if(!r.ok)throw Error('save');$('saved').textContent='Decisão salva.';await load().catch(()=>{$('saved').textContent='Decisão salva. Atualizem a lista para conferir.'})}catch(_){$('saved').textContent='Não consegui salvar a decisão. Tentem novamente.'}finally{b.disabled=false}};
+setInterval(()=>{if(token&&!document.hidden&&!$('detail').open)load().catch(()=>{})},60000);
 if(token)load().catch(()=>$('authmsg').textContent='Não foi possível conferir a sessão. Voltem ao login para tentar novamente.');else goLogin();
 </script></body></html>

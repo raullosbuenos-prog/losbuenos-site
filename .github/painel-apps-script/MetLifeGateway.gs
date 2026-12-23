@@ -17,30 +17,31 @@ function mlLogin_(b){
  }finally{l.releaseLock();}
 }
 function mlSheet_(){
- const id=mlConfig_().getProperty('ML_SHEET_ID');if(!id)throw Error('source');
- const s=SpreadsheetApp.openById(id).getSheetByName('Aprovações');
+ const s=SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(ML_CLIENT);
  if(!s||s.getLastRow()>5000)throw Error('source');return s;
 }
 function mlItems_(s){
- const data=s.getRange(1,1,s.getLastRow(),9).getValues();
- if(String(data[0][0])!=='ID'||String(data[0][5])!=='Liberado? (sim/não)'||String(data[0][8])!=='Atualizado em')throw Error('schema');
+ const data=s.getRange(1,1,s.getLastRow(),26).getValues(),h=data.shift();
+ if(h[0]!=='ID do post'||h[7]!=='Liberar no portal'||h[15]!=='Decisão do cliente'||h[18]!=='Situação da publicação')throw Error('schema');
  const seen=new Set(),res=[];
- data.slice(1).forEach((r,i)=>{
-  const id=String(r[0]||'').trim(),title=String(r[2]||'').trim();
-  if(!id||!title||!['sim','true','liberado'].includes(String(r[5]).trim().toLowerCase()))return;
+ data.forEach((r,i)=>{
+  const id=String(r[0]||'').trim(),title=String(r[3]||'').trim();
+  if(!id||!title||!/^sim$/i.test(String(r[7]).trim()))return;
   if(seen.has(id))throw Error('duplicate');seen.add(id);
   const day=r[1] instanceof Date?Utilities.formatDate(r[1],'America/Sao_Paulo','yyyy-MM-dd'):String(r[1]||'');
   const date=/^\d{4}-\d{2}-\d{2}$/.test(day)?day:'';
-  const decidedAt=r[8] instanceof Date?Utilities.formatDate(r[8],'America/Sao_Paulo','dd/MM/yyyy'):String(r[8]||'');
-  const status=['approved','changes','rejected'].includes(r[6])?r[6]:'pending';
-  const link=String(r[4]||'').trim(),url=/^https:\/\/(drive|docs)\.google\.com\/[A-Za-z0-9_/?&=.%-]+$/.test(link)?link:'';
-  res.push({row:i+2,id,title,date,caption:String(r[3]||'').slice(0,6000),url,status,comment:String(r[7]||'').slice(0,1200),decidedAt});
- });
- return res;
+  const decidedAt=r[17] instanceof Date?Utilities.formatDate(r[17],'America/Sao_Paulo','dd/MM/yyyy'):String(r[17]||'');
+  const decision=String(r[15]||'').trim().toLowerCase();
+  const status=Object.keys(STATUS_MAP).find(k=>STATUS_MAP[k].toLowerCase()===decision)||(/^(pediu ajuste|ajuste solicitado)$/.test(decision)?'changes':'pending');
+  const link=String(r[11]||'').trim().split('\n')[0].trim(),url=/^https:\/\/(drive|docs)\.google\.com\/[A-Za-z0-9_/?&=.%-]+$/.test(link)?link:'';
+  const file=url.match(/\/file\/d\/([\w-]+)/),packed=r.slice(21,26).join('');
+  const preview=file&&packed.startsWith(file[1]+':UklG')?packed.slice(file[1].length+1):'';
+  const caption=r.slice(8,11).filter(Boolean).join('\n\n').slice(0,6000);
+  res.push({row:i+2,id,title,date,caption,url,preview,status,comment:String(r[16]||'').slice(0,1200),decidedAt,publication:String(r[18]||'').trim(),notice:String(r[13]||'').slice(0,1200)});
+ });return res;
 }
 function mlAdminPosts_(){
- if(!mlConfig_().getProperty('ML_SHEET_ID'))return [];
- return mlItems_(mlSheet_()).map(i=>({id:ML_CLIENT+'::'+i.id,client:ML_CLIENT,title:i.title,date:i.date,status:i.status,comment:i.comment,decidedAt:i.decidedAt,publication:''}));
+ return mlItems_(mlSheet_()).map(({row,...p})=>({...p,id:ML_CLIENT+'::'+p.id,client:ML_CLIENT}));
 }
 function mlDispatch_(action,b){
  if(action==='mlLogin')return json_(mlLogin_(b));
@@ -55,7 +56,8 @@ function mlDispatch_(action,b){
    const l=LockService.getScriptLock();if(!l.tryLock(3500))return json_({ok:false,code:'retry'});
    try{
     const s=mlSheet_(),p=mlItems_(s).find(x=>x.id===b.id);if(!p)return json_({ok:false,code:'not_found'});
-    s.getRange(p.row,7,1,3).setValues([[b.status,/^[=+\-@]/.test(comment)?"'"+comment:comment,new Date()]]);SpreadsheetApp.flush();
+    if(/^(publicad[oa]|postad[oa]|sim)$/i.test(p.publication)||s.getRange(p.row,1).getDisplayValue().trim()!==p.id)return json_({ok:false,code:'locked'});
+    s.getRange(p.row,16,1,3).setValues([[STATUS_MAP[b.status],/^[=+\-@]/.test(comment)?"'"+comment:comment,new Date()]]);SpreadsheetApp.flush();
     return json_({ok:true});
    }finally{l.releaseLock();}
   }

@@ -18,7 +18,7 @@
 <header class="panelHead"><div class="panelIdentity"><a class="brand" href="../" aria-label="LosBuenos, início">LOSBUENOS.</a><span class="eyebrow">Operação da agência</span></div><button id="openMenu" class="menuToggle" type="button" aria-controls="panelMenu" aria-expanded="false"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button></header>
 <dialog id="panelMenu" class="menuDialog" aria-labelledby="menuTitle"><header><h2 id="menuTitle">Menu</h2><form method="dialog"><button type="submit" aria-label="Fechar menu">Fechar</button></form></header><nav aria-label="Seções do painel"><button type="button" data-tab="approvals" aria-current="true">Aprovações</button><button type="button" data-tab="pipeline">Andamento e orçamentos</button><button type="button" data-tab="payments">Pagamentos</button></nav>
 <h3>Atalhos</h3><input id="shortcutSearch" type="search" class="menuSearch" aria-label="Buscar atalhos" placeholder="Buscar nos atalhos" autocomplete="off"><p id="noLinks" role="status" hidden>Nenhum atalho encontrado.</p><div id="categories"><details class="category"><summary>Site público</summary><ul><li><a href="../">Home</a></li><li><a href="../projetos/">Projetos</a></li><li><a href="../servicos/">O que fazemos</a></li><li><a href="../metodo/">Como trabalhamos</a></li><li><a href="../sobre/">Sobre</a></li><li><a href="../ideias/">Ideias</a></li><li><a href="../contato/">Contato</a></li></ul></details>
-<details class="category"><summary>Área do cliente</summary><ul><li><a href="../clientes/portal/gama/">GAMA Contabilidade</a></li></ul></details>
+<details class="category"><summary>Área do cliente</summary><ul><li><a href="../clientes/portal/gama/">GAMA Contabilidade</a></li><li><a href="../clientes/portal/metlife-legends/">MetLife Legends</a></li></ul></details>
 <details class="category"><summary>Clientes e relatórios</summary><ul><li><a href="../clientes/estrategias/metlife-legends/">MetLife Legends</a></li><li><a href="../clientes/metlife-legends/relatorio/">MetLife Legends · Relatório</a></li><li><a href="../clientes/lis/relatorio/">Lis Semijoias · Relatório</a></li><li><a href="../clientes/proposta/trafego-pago-pimpe/">PIMPE · Tráfego Pago</a></li></ul></details>
 <details class="category"><summary>Propostas e orçamentos</summary><ul><li><a href="../ORCAMENTOS/GY-FOTOGRAFIA/">GY Fotografia</a></li><li><a href="../ORCAMENTOS/MMA/proposta.html">Associação MMA</a></li><li><a href="../ORCAMENTOS/MMA/briefing.html">MMA · Briefing</a></li><li><a href="../ORCAMENTOS/MMA/">MMA · Estudo</a></li><li><a href="../ORCAMENTOS/ESPARGIBRAS/">Espargibras</a></li><li><a href="../ORCAMENTOS/BIA-MESSES/">Bia Méssis / iCOMP</a></li><li><a href="../ORCAMENTOS/CAVEZZO/Los_Buenos_Proposta_Cavezzo.html">Cavezzo</a></li></ul></details>
 <details class="category"><summary>Ferramentas</summary><ul><li><a href="../diagnostico-losbuenos/">Diagnóstico LosBuenos</a></li></ul></details></div></dialog>
@@ -93,6 +93,12 @@ el('logout').addEventListener('click',async()=>{
 });
 window.addEventListener('pageshow',e=>{if(e.persisted){adminToken=sessionStorage.getItem(tokenKey)||'';data=blank();ready=false;el('detailBody').replaceChildren();el('details').close();render();refresh();}});
 async function material(p,box){
+ if(p.client==='MetLife Legends'){
+  const img=typeof p.preview==='string'&&/^UklG[A-Za-z0-9+/]+=*$/.test(p.preview)?'<img style="width:100%;height:auto;border-radius:8px" src="data:image/webp;base64,'+p.preview+'" alt="'+esc(p.title)+'">':'';
+  const link=/^https:\/\/(drive|docs)\.google\.com\//.test(p.url||'')?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(p.url)+'">Abrir original no Drive</a></p>':'';
+  box.innerHTML=img+link+'<h3>Legenda</h3><p class="copyText">'+esc(p.caption||'Legenda indisponível.')+'</p>';
+  return;
+ }
  const root=new URL('../clientes/portal/gama/',location.href);
  const id=p.id.split('::').pop();
  try{
