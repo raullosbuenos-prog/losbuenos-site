@@ -4,7 +4,7 @@
   "profile": "gama_contabil",
   "whatsapp": "5543999590640",
   "driveFolderId": "1NR1bkf4oUJU62FR6tkDsSI0uKQQZMY9o",
-  "updatedAt": "2026-12-29T13:43:04.933Z",
+  "updatedAt": "2026-12-29T14:41:22.947Z",
   "weeks": [
     {
       "id": "2026-12-semana-2",
@@ -312,6 +312,96 @@
           ],
           "notice": "",
           "editorialNote": "",
+          "approved": true,
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "2026-12-semana-5",
+      "label": "Semana 5",
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "folderId": "1jaS-P_9xtGClwfsHCBbOSPRDQGMzbx7z",
+      "captionFileId": "1VKsR4ZDkFW1BDyr4gkgDXxlmXPh3OnMk",
+      "posts": [
+        {
+          "id": "gama-2026-12-29-guias-pgfn",
+          "title": "Não deixe suas guias para 31 de dezembro.",
+          "date": "2026-12-29",
+          "type": "card",
+          "expectedSlides": 1,
+          "caption": "Antes de encerrar o ano, revise as guias tributárias e as parcelas da sua empresa. A PGFN informou que, em 31 de dezembro, não haverá novas adesões a editais, formalização de parcelamentos ou emissão de novas guias no órgão. Para os pagamentos que vencem no fim do mês, a orientação é se organizar até quarta-feira, 30 de dezembro, último dia de expediente bancário regular. Confira a data específica de cada documento, incluindo DARF, DAS, DAE e GPS. Não se trata de antecipar todas as obrigações de janeiro.",
+          "cta": "Fale com a GAMA para conferir os compromissos fiscais da sua empresa antes da virada do ano.",
+          "hashtags": "#GamaContabilidade #Contabilidade #ConstruçãoCivil #PlanejamentoTributário",
+          "sources": [
+            "https://www.gov.br/pgfn/pt-br/assuntos/noticias/2026/atencao-ao-vencimento-dos-boletos-na-ultima-semana-do-ano"
+          ],
+          "slides": [
+            {
+              "id": "gama-2026-12-29-guias-pgfn-0",
+              "name": "29-12-26 - terça - Lembrete elegante para 31 de dezembro.png",
+              "alt": "Guias de fim de ano e expediente bancário de 30/12",
+              "src": "./media/2026-12-semana-5/guias-30-12.webp",
+              "driveFileId": "1daZm7tcjUwZcakU4yNVLCYfK7MhnrpSM"
+            }
+          ],
+          "approved": false,
+          "published": false
+        },
+        {
+          "id": "gama-2026-12-29-prazos-notas",
+          "title": "A cobrança foi adiada. E as notas fiscais?",
+          "date": "2026-12-29",
+          "type": "carousel",
+          "expectedSlides": 5,
+          "caption": "A cobrança da reforma tributária foi adiada para março. Mas será que sua empresa pode esperar até lá?\n\nPara construtoras e incorporadoras, a transição exige atenção desde o fechamento de 2026.\n\nO levantamento dos estoques, a atualização dos emissores fiscais e a análise dos créditos tributários continuam sendo etapas importantes para uma transição segura.\n\nInclusive, determinados materiais em estoque poderão gerar créditos presumidos de CBS, desde que atendidos os requisitos legais.\n\nO tempo adicional é uma oportunidade para antecipar ajustes e evitar impactos financeiros na sua operação.\n\n📖 Preparamos uma análise completa sobre os impactos da reforma tributária na construção civil. Acesse o blog da GAMA pelo link da bio.",
+          "cta": "Fale com a GAMA e prepare sua empresa para 2027.",
+          "hashtags": "#GamaContabilidade #ReformaTributária #ConstruçãoCivil #IBS #CBS",
+          "sources": [
+            "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria",
+            "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria",
+            "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf",
+            "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma",
+            "https://www.in.gov.br/web/dou/-/decreto-n-12.955-de-29-de-abril-de-2026-702415229"
+          ],
+          "slides": [
+            {
+              "id": "gama-2026-12-29-prazos-notas-1",
+              "name": "Carimbo mecânico sobre nota fiscal-1.png",
+              "alt": "Adiamento da cobrança e notas fiscais",
+              "src": "./media/2026-12-semana-5/prazos-01.webp",
+              "driveFileId": "1iZaLQMNJ0badW7LIoRX0xwTP_raM2iSG"
+            },
+            {
+              "id": "gama-2026-12-29-prazos-notas-2",
+              "name": "Notas fiscais_ novas alíquotas em 2027-2.png",
+              "alt": "Destaque de CBS e IBS em janeiro",
+              "src": "./media/2026-12-semana-5/prazos-02.webp",
+              "driveFileId": "1PuwZRZgWkhKMjEosgInT2C3us9oZwqy8"
+            },
+            {
+              "id": "gama-2026-12-29-prazos-notas-3",
+              "name": "Inventário com scanner e caixas kraft-3.png",
+              "alt": "Inventário de 31 de dezembro",
+              "src": "./media/2026-12-semana-5/prazos-03.webp",
+              "driveFileId": "18uZfHrW8FccQF9iiSz5Z3n8nIGZo0eYs"
+            },
+            {
+              "id": "gama-2026-12-29-prazos-notas-4",
+              "name": "Tempo e planejamento financeiro-4.png",
+              "alt": "Checklist para a transição",
+              "src": "./media/2026-12-semana-5/prazos-05.webp",
+              "driveFileId": "10v2iEdT9VKl_u8a-bTSxA1yuYM6Usw61"
+            },
+            {
+              "id": "gama-2026-12-29-prazos-notas-5",
+              "name": "Mudanças fiscais em março-5.png",
+              "alt": "Obrigações de março",
+              "src": "./media/2026-12-semana-5/prazos-04.webp",
+              "driveFileId": "1SsWBFdluAuOMM1m4kAwXqwsySaYeH8mt"
+            }
+          ],
           "approved": false,
           "published": false
         }
