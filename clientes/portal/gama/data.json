@@ -4,7 +4,7 @@
   "profile": "gama_contabil",
   "whatsapp": "5543999590640",
   "driveFolderId": "1NR1bkf4oUJU62FR6tkDsSI0uKQQZMY9o",
-  "updatedAt": "2026-12-23T13:11:43Z",
+  "updatedAt": "2026-12-29T13:43:04.933Z",
   "weeks": [
     {
       "id": "2026-12-semana-2",
@@ -283,15 +283,18 @@
         },
         {
           "id": "gama-2026-12-23-reforma-imoveis",
-          "title": "Reforma tributária adiada. O que muda para construtoras e incorporadoras?",
+          "title": "A cobrança foi adiada. E as notas fiscais?",
           "date": "2026-12-23",
           "type": "carousel",
           "expectedSlides": 2,
-          "caption": "📅 A cobrança foi adiada. Mas será que todos os prazos também foram?\n\nO acordo homologado pelo STF transferiu para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo.\n\nPara construtoras e incorporadoras, essa mudança exige atenção especial a diversos pontos.\n\n🔹 Contratos e vendas parceladas;\n🔹 Avaliação de imóveis e redutores de ajuste;\n🔹 Emissão de notas fiscais;\n🔹 Estoques e aproveitamento de créditos;\n🔹 Formação de preços e planejamento tributário.\n\nO adiamento da cobrança não significa que todos os demais prazos tenham sido automaticamente prorrogados.\n\nSua empresa ganhou tempo para se preparar. Aproveite esse período para revisar suas operações e evitar surpresas em 2027.",
-          "cta": "📖 Confira a análise completa no blog da GAMA.",
-          "hashtags": "#GamaContabilidade #ReformaTributária #ConstruçãoCivil #MercadoImobiliário #IBSeCBS",
+          "caption": "A decisão que adiou a cobrança da reforma tributária não interrompeu todos os preparativos. As empresas devem continuar ajustando seus emissores conforme os prazos de cada documento e regime. Até 28 de fevereiro, permanecem as obrigações dos tributos anteriores.\n\nA Receita também anunciou a extensão da proteção condicionada do programa de conformidade e informou que créditos de PIS/Cofins apurados em janeiro e fevereiro poderão ser aproveitados na CBS a partir de março, com ajuste normativo ainda previsto.",
+          "cta": "Fale com a GAMA para conferir o cronograma fiscal da sua empresa antes da virada do ano.",
+          "hashtags": "#GamaContabilidade #ReformaTributária #IBS #CBS #ConstruçãoCivil",
           "sources": [
-            "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria"
+            "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria",
+            "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/comite-gestor-do-IBS-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria",
+            "https://www.cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf",
+            "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma"
           ],
           "slides": [
             {
@@ -302,9 +305,9 @@
             },
             {
               "id": "gama-2026-12-23-reforma-imoveis-prazos",
-              "name": "reforma-23-prazos.webp",
-              "alt": "Venda parcelada e revisão dos prazos",
-              "src": "./media/2026-12-semana-4/reforma-23-prazos.webp"
+              "name": "reforma-29-notas.webp",
+              "alt": "Notas fiscais em 2027. Cronograma de janeiro e março.",
+              "src": "./media/2026-12-semana-4/reforma-29-notas.webp"
             }
           ],
           "notice": "",
